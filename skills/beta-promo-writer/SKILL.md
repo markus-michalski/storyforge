@@ -84,7 +84,7 @@ assuming.
 ### Step 0: Readiness Check
 Use the `status` already loaded in Prerequisites — don't call `get_book_full()` again. Book
 statuses run `… → Drafting → Revision → Editing → Proofread → Export Ready → Published`
-(`CLAUDE.md`). Recruitment can reasonably start once the manuscript is at **Revision** or
+(`reference/plugin-spec.md`, "Status Progressions"). Recruitment can reasonably start once the manuscript is at **Revision** or
 later — earlier than that, the book isn't stable enough to hand to readers.
 
 Note that `Revision` is only auto-derived once *every* chapter reaches Revision rank — a

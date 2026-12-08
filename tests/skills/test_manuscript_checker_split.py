@@ -8,7 +8,7 @@ Asserts that:
   reflective_platitude, timeline_ambiguity, real_people_consistency) do not
   leak into the fiction skill, and the fiction-only plot_hole category does
   not leak into the memoir skill.
-- The plugin-root CLAUDE.md routing table mentions both skills.
+- The routing table in reference/plugin-spec.md mentions both skills.
 
 Does not cover the underlying scanner module (tools/analysis/manuscript/) —
 that's shared, category-aware, and unchanged by this split; only the two
@@ -25,7 +25,7 @@ import pytest
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
 SKILL_FICTION = PLUGIN_ROOT / "skills" / "manuscript-checker" / "SKILL.md"
 SKILL_MEMOIR = PLUGIN_ROOT / "skills" / "manuscript-checker-memoir" / "SKILL.md"
-CLAUDEMD = PLUGIN_ROOT / "CLAUDE.md"
+PLUGIN_SPEC = PLUGIN_ROOT / "reference" / "plugin-spec.md"
 
 MEMOIR_ONLY_CATEGORIES = (
     "anonymization_leak",
@@ -154,13 +154,13 @@ class TestCatalogIsolation:
 
 
 class TestRoutingTable:
-    def test_claudemd_mentions_both_skills(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+    def test_plugin_spec_mentions_both_skills(self) -> None:
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         assert "/storyforge:manuscript-checker" in text
         assert "/storyforge:manuscript-checker-memoir" in text
 
     def test_routing_table_distinguishes_fiction_vs_memoir(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         fiction_row = re.search(
             r"^\|\s*\"Manuscript check\"[^|]*fiction[^|]*\|\s*`?/storyforge:manuscript-checker`?\s*\|",
             text,
@@ -171,5 +171,5 @@ class TestRoutingTable:
             text,
             re.MULTILINE | re.IGNORECASE,
         )
-        assert fiction_row, "CLAUDE.md routing table missing fiction manuscript-check row"
-        assert memoir_row, "CLAUDE.md routing table missing memoir manuscript-check row"
+        assert fiction_row, "plugin-spec.md routing table missing fiction manuscript-check row"
+        assert memoir_row, "plugin-spec.md routing table missing memoir manuscript-check row"

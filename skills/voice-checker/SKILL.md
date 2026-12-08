@@ -227,7 +227,7 @@ Verdict mapping for the full-report path (per the gate contract — see `referen
   Overall Authenticity Score, or the full-report Verdict — output only the gate-triggered
   block (Vocabulary result + Flagged Words + `VERDICT: WARN | FAIL`, see Output Format) and
   request a rewrite of the affected sentences before re-scoring. If the user asks for the
-  full report anyway in the same turn: per Important Rule 14 (CLAUDE.md), restate the
+  full report anyway in the same turn: per Important Rule 14 (`reference/plugin-spec.md`), restate the
   flagged words and why the gate triggered, and let the user decide — if they still want the
   full report after that pushback, produce it and say plainly in the output that the gate was
   overridden by explicit user request.

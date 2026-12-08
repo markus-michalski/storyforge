@@ -22,7 +22,6 @@ body:
         - Author Profile System
         - Genre System
         - Reference Documentation (craft / genre)
-        - CLAUDE.md Instructions
         - Configuration / Setup
     validations:
       required: true
@@ -107,7 +106,6 @@ body:
       label: Issue type
       description: What kind of problem is this?
       options:
-        - Claude ignored instructions in CLAUDE.md
         - Skill instructions are unclear or wrong
         - Template is missing fields or structured incorrectly
         - MCP tool crashes or returns wrong data

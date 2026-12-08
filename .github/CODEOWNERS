@@ -19,5 +19,3 @@ CONTRIBUTING.md @markus-michalski
 .github/SECURITY.md @markus-michalski
 .github/CODEOWNERS @markus-michalski
 
-# Core documentation that defines workflow behavior
-CLAUDE.md @markus-michalski

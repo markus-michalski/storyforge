@@ -8,7 +8,7 @@ Asserts that:
   Truth they'll learn) appear at most once in the memoir skill (routing-out only).
 - Memoir-only terms (consent_status, anonymization, real_name, person_category)
   appear at most once in the fiction skill.
-- The plugin-root CLAUDE.md routing table mentions both skills.
+- The routing table in reference/plugin-spec.md mentions both skills.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import pytest
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
 SKILL_FICTION = PLUGIN_ROOT / "skills" / "character-creator" / "SKILL.md"
 SKILL_MEMOIR = PLUGIN_ROOT / "skills" / "character-creator-memoir" / "SKILL.md"
-CLAUDEMD = PLUGIN_ROOT / "CLAUDE.md"
+PLUGIN_SPEC = PLUGIN_ROOT / "reference" / "plugin-spec.md"
 
 # Terms that belong exclusively to the fiction 14-step workflow
 FICTION_ONLY_TERMS = (
@@ -141,13 +141,13 @@ class TestCatalogIsolation:
 
 
 class TestRoutingTable:
-    def test_claudemd_mentions_both_skills(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+    def test_plugin_spec_mentions_both_skills(self) -> None:
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         assert "/storyforge:character-creator" in text
         assert "/storyforge:character-creator-memoir" in text
 
     def test_routing_table_distinguishes_fiction_vs_memoir(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         fiction_row = re.search(
             r"^\|[^|]*fiction[^|]*\|\s*`?/storyforge:character-creator`?\s*\|",
             text,
@@ -158,5 +158,5 @@ class TestRoutingTable:
             text,
             re.MULTILINE | re.IGNORECASE,
         )
-        assert fiction_row, "CLAUDE.md routing table missing fiction character row"
-        assert memoir_row, "CLAUDE.md routing table missing memoir character row"
+        assert fiction_row, "plugin-spec.md routing table missing fiction character row"
+        assert memoir_row, "plugin-spec.md routing table missing memoir character row"

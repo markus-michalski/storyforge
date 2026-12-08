@@ -6,7 +6,7 @@ last_reviewed: 2026-04-27
 
 # Memoir — Status Model
 
-Memoir uses the **same status sequence** as fiction (defined in `CLAUDE.md`
+Memoir uses the **same status sequence** as fiction (defined in `reference/plugin-spec.md`
 under "Status Progressions"). The progression strings, ranks, and auto-sync
 behavior (Issues #19, #21, #25) are unchanged.
 
@@ -78,5 +78,5 @@ is never silently downgraded by chapter-state aggregates.
 ## See also
 
 - `book_categories/memoir/README.md` — overview
-- `CLAUDE.md` — canonical fiction status model + auto-sync semantics
+- `reference/plugin-spec.md` — canonical fiction status model + auto-sync semantics
 - `book_categories/memoir/craft/real-people-ethics.md` — consent + defamation patterns (Phase 1.6)

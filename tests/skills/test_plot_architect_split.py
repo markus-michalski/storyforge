@@ -7,7 +7,7 @@ Asserts that:
 - The fiction catalog (3-Act, Hero's Journey, Snowflake, ...) does not leak
   into the memoir skill, and the memoir structure types
   (chronological / thematic / braided / vignette) do not leak into fiction.
-- The plugin-root CLAUDE.md routing table mentions both skills.
+- The routing table in reference/plugin-spec.md mentions both skills.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import pytest
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
 SKILL_FICTION = PLUGIN_ROOT / "skills" / "plot-architect" / "SKILL.md"
 SKILL_MEMOIR = PLUGIN_ROOT / "skills" / "plot-architect-memoir" / "SKILL.md"
-CLAUDEMD = PLUGIN_ROOT / "CLAUDE.md"
+PLUGIN_SPEC = PLUGIN_ROOT / "reference" / "plugin-spec.md"
 
 FICTION_STRUCTURE_TERMS = (
     "3-Act",
@@ -142,13 +142,13 @@ class TestCatalogIsolation:
 
 
 class TestRoutingTable:
-    def test_claudemd_mentions_both_skills(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+    def test_plugin_spec_mentions_both_skills(self) -> None:
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         assert "/storyforge:plot-architect" in text
         assert "/storyforge:plot-architect-memoir" in text
 
     def test_routing_table_distinguishes_fiction_vs_memoir(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         # Both fiction-tagged and memoir-tagged plot rows must exist.
         # Match the row content rather than fixed wording so future edits to
         # the trigger phrases don't silently break this guard.
@@ -162,5 +162,5 @@ class TestRoutingTable:
             text,
             re.MULTILINE | re.IGNORECASE,
         )
-        assert fiction_row, "CLAUDE.md routing table missing fiction plot row"
-        assert memoir_row, "CLAUDE.md routing table missing memoir plot row"
+        assert fiction_row, "plugin-spec.md routing table missing fiction plot row"
+        assert memoir_row, "plugin-spec.md routing table missing memoir plot row"

@@ -189,7 +189,7 @@ accept and move on.
 
 ### Important: never blind-apply
 
-This is Rule #14 territory. Always show the proposed `new_text` before
+This is Important Rule 14 (`reference/plugin-spec.md`) territory. Always show the proposed `new_text` before
 calling `update_book_rule`. The user must confirm. If your suggestion
 misreads the rule's intent, the user pushes back and you revise — you
 do not silently rewrite a working rule.
@@ -198,7 +198,7 @@ do not silently rewrite a working rule.
 don't bother showing me each one."** A blanket delegation like that is
 not the per-rule confirmation this rule requires — still show each
 proposed `new_text` individually (even briefly) before each
-`update_book_rule` call. Rule #14's confirmation requirement is a
+`update_book_rule` call. Important Rule 14's confirmation requirement is a
 structural safety gate, not a courtesy the user can waive with a
 one-line aside.
 

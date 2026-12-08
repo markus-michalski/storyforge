@@ -101,14 +101,14 @@ directory for the per-stage notes.
 
 ## Skill routing
 
-CLAUDE.md will document memoir-specific skill routing in #67. Until that lands,
-the existing fiction routing applies and skills do not yet branch on
-`book_category`.
+Memoir routing lives in `reference/plugin-spec.md` ("Skill Routing" and "Memoir Workflows"):
+skills branch on `book_category`, and the fiction/memoir split skills each
+have their own row.
 
 ## See also
 
 - `#54` — `book_category` field
 - `#56` — memoir craft docs
-- `#67` — CLAUDE.md routing table for memoir mode
+- `#67` — routing table for memoir mode
 - `#97` — Path E epic (full phase plan)
 - `reference/research/non-fiction-integration.md` — decision rationale (gitignored)

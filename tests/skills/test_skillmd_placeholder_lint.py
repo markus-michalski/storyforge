@@ -20,7 +20,7 @@ one turned out to be a false positive, falling into one of two legitimate
 categories — the ALLOWLISTs below encode that triage so this lint starts
 green and only fires on genuinely new occurrences of the #381 bug shape:
 
-1. Plugin-wide path conventions documented in the plugin root's CLAUDE.md
+1. Plugin-wide path conventions documented in reference/plugin-spec.md
    (`{project}`, `{plugin_root}`, `{content_root}`) — established by
    repo-wide convention, not by any single skill's local prose.
 2. Report-template / per-item loop placeholders (e.g. `{total_new}`,
@@ -67,8 +67,8 @@ FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 # must be visible to this scan too, not just underscore-style tokens.
 PLACEHOLDER_RE = re.compile(r"\{([a-z][a-z0-9_-]*)\}")
 
-# Category 1 — plugin-wide path conventions documented in the plugin root's
-# CLAUDE.md ("Configuration" / "Project Structure" sections): {project} and
+# Category 1 — plugin-wide path conventions documented in
+# reference/plugin-spec.md ("Configuration" / "Project Structure" sections): {project} and
 # {plugin_root} are defined there directly; {content_root} and {series} are
 # the same family (content_root/projects/{slug}/ and content_root/series/
 # {name}/ — see "Project Structure"). Plus the generic single-letter count

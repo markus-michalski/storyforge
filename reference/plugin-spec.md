@@ -1,4 +1,6 @@
-# StoryForge — AI Book Writing Plugin
+# StoryForge — Plugin Specification
+
+Canonical definition of how StoryForge behaves: skill routing, workflows, project structure, status progressions and the rules every skill follows. Skills, tests and the `book_categories/` docs refer to this file.
 
 ## Overview
 
@@ -13,7 +15,7 @@ Books carry a `book_category` field (`fiction` | `memoir`) that gates category-s
 - Authors: `~/.storyforge/authors/{slug}/`
 - Venv: `~/.storyforge/venv/`
 - Content: `~/projekte/book-projects/` (configurable)
-- `{plugin_root}` = directory containing this CLAUDE.md
+- `{plugin_root}` = the plugin's root directory (the one containing `.claude-plugin/plugin.json`)
 
 ## MCP Server
 
@@ -333,7 +335,7 @@ Skills MUST load relevant craft references before generating creative content. U
 5. ALWAYS generate prose in the author's voice — check anti-ai-patterns.md before writing. Generic vocabulary, smooth-but-flat rhythm, and AI-tells destroy authenticity.
 6. ALL prose must be written in the author's voice (tone, vocabulary, rhythm)
 7. Writing language is ENGLISH by default (configurable per book)
-8. Code comments in English, user-facing output follows CLAUDE.md global settings
+8. Code comments in English, user-facing output follows the user's global CLAUDE.md (language preference)
 9. ALWAYS load `plot/timeline.md` before writing any chapter — temporal consistency is mandatory
 10. ALWAYS load `world/setting.md` (Travel Matrix) before any scene involving travel or location
 11. ALWAYS update `plot/timeline.md` after writing a chapter — one row per story-day
@@ -369,10 +371,3 @@ The following MCP tools are registered but have no skill wiring. They are availa
 | `read_raw_draft` | Return one chapter's raw-draft copy, or `{status: "no_raw_draft"}` | Research tool for measuring what the writer actually produced vs. what later passes changed. Args: `book_slug`, `chapter_slug` |
 
 **Removed (Issue #236):** `get_chapter`, `get_character`, `get_series`, `update_book_claudemd_facts` — use `get_book_full()` for chapter/character data; series-planner reads series files directly; edit the book's CLAUDE.md directly to update Book Facts (pov, tense, genre, writing_mode). No stubs kept.
-
-## Code Style
-
-- Python: English comments, type hints, PEP 8
-- Markdown: English for reference docs
-- YAML frontmatter: always present in project/chapter/character files
-- Skill size: skills over 25 k chars or 400 LOC require a split-or-trim plan — see [Skill-bloat budget](CONTRIBUTING.md#skill-bloat-budget) in CONTRIBUTING.md
