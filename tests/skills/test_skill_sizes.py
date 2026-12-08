@@ -1,7 +1,7 @@
-"""Skill size guard — catches skills that exceed the budget defined in CLAUDE.md.
+"""Skill size guard — catches skills that exceed the budget in CONTRIBUTING.md.
 
-CLAUDE.md rule: "Skill size: skills over 25 k chars or 400 LOC require a
-split-or-trim plan."
+Skill-bloat budget (CONTRIBUTING.md#skill-bloat-budget): a SKILL.md over 25 000
+characters or 400 lines needs a split-or-trim plan.
 
 This test warns at 28K (a buffer above the 25K rule) so we catch drift before
 it becomes a bloat problem. Known offenders are marked xfail so CI stays green
@@ -53,7 +53,7 @@ def test_skill_size_budget(skill_name: str, skill_file: Path) -> None:
     message = (
         f"Skill '{skill_name}' body is {size:,} bytes "
         f"({size - WARN_BYTES:+,} over the 28K budget). "
-        f"CLAUDE.md rule: skills over 25K require a split-or-trim plan."
+        f"Skill-bloat budget (CONTRIBUTING.md): a SKILL.md over 25K needs a split-or-trim plan."
     )
     if skill_name in KNOWN_OVERSIZED:
         reason = KNOWN_OVERSIZED[skill_name]

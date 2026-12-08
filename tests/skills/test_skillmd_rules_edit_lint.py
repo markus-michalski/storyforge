@@ -23,7 +23,7 @@ Known-legitimate exclusions applied per line:
   - `append_book_rule` / `update_book_rule`                            (correct write path)
   - "not by editing" / "do not edit" / "editor refuses" / "read-only"  (explicit negations)
   - pov / tense / writing_mode / book_facts — Book Facts editing is explicitly allowed
-    per storyforge CLAUDE.md "Removed (Issue #236)": "edit the book's CLAUDE.md
+    per reference/plugin-spec.md "User-Callable MCP Tools" -> "Removed (Issue #236)": "edit the book's CLAUDE.md
     directly to update Book Facts"
 
 Coverage limit

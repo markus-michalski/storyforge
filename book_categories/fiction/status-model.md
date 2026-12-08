@@ -7,8 +7,8 @@ last_reviewed: 2026-04-27
 # Fiction — Status Model
 
 This file mirrors `book_categories/memoir/status-model.md` for symmetry. The
-**canonical** definition of the fiction status progression lives in `CLAUDE.md`
-under "Status Progressions" — that is the source of truth for ranks, aliases,
+**canonical** definition of the fiction status progression lives in
+`reference/plugin-spec.md` under "Status Progressions" — that is the source of truth for ranks, aliases,
 auto-sync rules, and the forward-only floor.
 
 ## Book status progression
@@ -49,5 +49,5 @@ tier (`Export Ready`, `Published`) is never silently downgraded.
 
 ## See also
 
-- `CLAUDE.md` — canonical, authoritative version
+- `reference/plugin-spec.md` — canonical, authoritative version
 - `book_categories/memoir/status-model.md` — memoir-specific stage interpretations and quality gates

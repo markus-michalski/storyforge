@@ -137,7 +137,7 @@ Compose new starting-state values for the six snapshot fields:
 | `environmental_limiters` | `[]` | New setting context from `geplant` (now in mountains, no signal, etc.) |
 | `as_of_chapter` | `""` | Empty — new book hasn't started |
 
-**Source-discipline rule (Rule #14):** the proposed snapshot values must trace to either (a) the `prev_band.ende` text, (b) the `new_band.geplant` text, or (c) the `prev_book_snapshot` carry-overs. Don't invent items, scars, or states not grounded in those sources. **`prev_book_snapshot` carry-overs are a DEFAULT, not merely a fallback** — a character keeps their end-of-book-N inventory/clothing/injuries into book N+1 unless `ende` or `geplant` explicitly says otherwise (gained, lost, destroyed, healed). Don't silently reset a carried field to `[]` just because `ende`/`geplant` didn't repeat it.
+**Source-discipline rule:** the proposed snapshot values must trace to either (a) the `prev_band.ende` text, (b) the `new_band.geplant` text, or (c) the `prev_book_snapshot` carry-overs. Don't invent items, scars, or states not grounded in those sources. **`prev_book_snapshot` carry-overs are a DEFAULT, not merely a fallback** — a character keeps their end-of-book-N inventory/clothing/injuries into book N+1 unless `ende` or `geplant` explicitly says otherwise (gained, lost, destroyed, healed). Don't silently reset a carried field to `[]` just because `ende`/`geplant` didn't repeat it.
 
 ### 3d. Show diff and prompt
 
@@ -228,7 +228,7 @@ Next steps:
 
 ## Rules
 
-- **Source-discipline (Rule #14)**: never invent state that isn't in the source. Proposed snapshots trace to `prev_band.ende`, `new_band.geplant`, or `prev_book_snapshot`.
+- **Source-discipline**: never invent state that isn't in the source. Proposed snapshots trace to `prev_band.ende`, `new_band.geplant`, or `prev_book_snapshot`.
 - **No silent overwrites**: every accepted bootstrap writes a marker `series_evolution_imported_from: {prev_band}`. Re-running the skill replaces the marker (overwrites snapshot) — but each write goes through the per-char prompt. An existing marker from a prior run is NOT itself a reason to skip or auto-accept a tracker on a re-run — Step 3d's diff-and-prompt runs exactly as on a first pass, every time.
 - **One tracker at a time**: no batch mode. Holds even if the author explicitly
   asks to apply the same choice (e.g. "accept" or "skip") to all remaining

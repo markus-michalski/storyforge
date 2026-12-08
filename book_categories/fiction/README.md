@@ -17,12 +17,12 @@ Most fiction-specific knowledge already lives in established places and is
 
 | Topic | Canonical location |
 |-------|--------------------|
-| Skill routing for fiction workflows | `CLAUDE.md` (root) |
+| Skill routing for fiction workflows | `reference/plugin-spec.md` "Skill Routing" |
 | Fiction craft references (22 docs) | `reference/craft/` |
 | Genre-specific craft | `reference/genre/` and `genres/{name}/README.md` |
-| Status progressions (Book / Chapter / Character) | `CLAUDE.md` "Status Progressions" |
-| Project structure (plot/, characters/, world/, …) | `CLAUDE.md` "Project Structure" |
-| Workflows (Outliner / Discovery / Plantser) | `CLAUDE.md` "Workflow Pipeline" |
+| Status progressions (Book / Chapter / Character) | `reference/plugin-spec.md` "Status Progressions" |
+| Project structure (plot/, characters/, world/, …) | `reference/plugin-spec.md` "Project Structure" |
+| Workflows (Outliner / Discovery / Plantser) | `reference/plugin-spec.md` "Workflow Pipeline" |
 
 ## When to put something here
 
@@ -38,12 +38,12 @@ Most additions should go to `reference/craft/` instead, tagged with
 
 ## Status model
 
-Fiction uses the canonical status progression documented in `CLAUDE.md`. See
+Fiction uses the canonical status progression documented in `reference/plugin-spec.md`. See
 `status-model.md` in this directory for a stable reference.
 
 ## See also
 
-- `CLAUDE.md` — full skill routing, workflows, status progressions
+- `reference/plugin-spec.md` — full skill routing, workflows, status progressions
 - `book_categories/memoir/README.md` — the asymmetric companion (memoir has more category-specific knowledge because it diverges from the fiction-shaped defaults)
 - `#54` — `book_category` field
 - `#97` — Path E epic

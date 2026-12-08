@@ -85,7 +85,7 @@ confirmed).
    `changed_facts`); `pov_relevant_facts_truncated` → call standalone `get_canon_brief()`.
 8. **World Rules** — `resolve_path(book_slug, "world", "rules.md")` (MCP); if `exists` →
    read. Missing → skip silently.
-9. **Book CLAUDE.md** — MCP `get_book_claudemd(book_slug)`. **Why:** CLAUDE.md Rule 17
+9. **Book CLAUDE.md** — MCP `get_book_claudemd(book_slug)`. **Why:** Important Rule 17 (`reference/plugin-spec.md`)
    requires this before writing or reviewing a chapter — feeds the Style Suppressions check
    above and Pre-Logic Audit 4.5. A book with no CLAUDE.md file yet returns whatever
    DB-rendered Rules/Callbacks/Workflows exist, or empty content, instead of an error
@@ -296,7 +296,7 @@ instead of replacing it. Skip silently if neither applies.
   automated passes touch the chapter. This does not mean ignoring the request: if the user
   asked for the whole chain up front in the same request that triggered this skill, complete
   the swap, then say the chain isn't auto-started from here and ask whether to proceed with it
-  now — never silently drop the second half of what the user asked for (CLAUDE.md Rule 14 —
+  now — never silently drop the second half of what the user asked for (Important Rule 14 in `reference/plugin-spec.md` —
   pushback opens a discussion, it doesn't decide unilaterally). The author gives the final go.
 - **Abstain from invention.** Same standard as chapter-writer: if a concrete detail isn't
   sourced from the brief, `world/setting.md`, `characters/*.md`, `plot/timeline.md`, or a

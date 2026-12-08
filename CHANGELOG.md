@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing yet
 
 ### Changed
-- Nothing yet
+- The plugin's behaviour specification (skill routing, workflows, project structure, status progressions, Important Rules, user-callable MCP tools) moved from the repo-root `CLAUDE.md` to `reference/plugin-spec.md`; skills that cited "CLAUDE.md Rule N" now cite the spec, which an installed plugin can actually read
 
 ### Deprecated
 - Nothing yet

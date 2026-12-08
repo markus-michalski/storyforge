@@ -147,7 +147,7 @@ changes that survive across books (relationship arcs, status shifts,
 trauma, irreversible events). Avoid book-specific tactical detail
 (specific items, single-scene injuries) unless they carry forward.
 
-**Source-discipline rule (Rule #14):** invent nothing. Every claim must
+**Source-discipline rule:** invent nothing. Every claim must
 trace back to the snapshot fields, the relationships text, or to facts
 the user states explicitly during this skill run. If a meaningful Ende
 summary cannot be drawn from the source, skip the tracker rather than
@@ -242,7 +242,7 @@ Next steps:
 
 ## Rules
 
-- **Source-discipline (Rule #14)**: never invent state that isn't in the
+- **Source-discipline**: never invent state that isn't in the
   source. If the snapshot is empty AND relationships are empty, propose
   "(no harvestable end-state — manual entry required)" and route the
   user to **Edit before writing** or **Skip**.

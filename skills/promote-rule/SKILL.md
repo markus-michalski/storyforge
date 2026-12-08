@@ -15,7 +15,7 @@ argument-hint: "[book-slug] [\"phrase\"] [--to author|global]"
 Moves a banned-phrase rule from a lower scope to a higher scope.
 Supported promotions: book → author, author → global, book → global.
 
-`{plugin_root}` (used below) = the directory containing this plugin's own top-level `CLAUDE.md` — in a real install this is the plugin's cache/install directory, **never** any local source-repo checkout of the plugin. Resolve it as the plugin directory this SKILL.md file itself lives under (two levels up from `skills/promote-rule/SKILL.md`). If that's ever ambiguous in the running environment, ask the user to confirm the path before writing rather than guessing — a wrong guess either fails the write or silently edits a stale checkout.
+`{plugin_root}` (used below) = the plugin's own root directory (the one containing `.claude-plugin/plugin.json`) — in a real install this is the plugin's cache/install directory, **never** any local source-repo checkout of the plugin. Resolve it as the plugin directory this SKILL.md file itself lives under (two levels up from `skills/promote-rule/SKILL.md`). If that's ever ambiguous in the running environment, ask the user to confirm the path before writing rather than guessing — a wrong guess either fails the write or silently edits a stale checkout.
 
 ## Step 1: Identify the Rule
 

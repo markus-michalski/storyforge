@@ -113,7 +113,7 @@ argument-hint: "[title]"
    - **Plantser:** "Start with `/storyforge:book-conceptualizer` → then `/storyforge:plot-architect` (choose minimal outline or Snowflake)"
    - **Discovery:** "Start with `/storyforge:book-conceptualizer` (concept only, no plot) → then `/storyforge:rolling-planner` before each writing session"
 
-   **Memoir:** memoir skills branch on `book_category` automatically — `book-conceptualizer`, `plot-architect-memoir`, `character-creator-memoir`, `chapter-writer-memoir`, etc. are already wired (see storyforge's own CLAUDE.md "Memoir Workflows"). Do NOT tell the user to manually load `book_categories/memoir/README.md` or craft docs themselves — the skills below do that on their own.
+   **Memoir:** memoir skills branch on `book_category` automatically — `book-conceptualizer`, `plot-architect-memoir`, `character-creator-memoir`, `chapter-writer-memoir`, etc. are already wired (see "Memoir Workflows" in `reference/plugin-spec.md`). Do NOT tell the user to manually load `book_categories/memoir/README.md` or craft docs themselves — the skills below do that on their own.
    - **Outliner:** "Start with `/storyforge:book-conceptualizer` → then `/storyforge:plot-architect` to pick a structure type (chronological / thematic / braided / vignette)" — this is a structure-TYPE choice, never call it "the full outline" (that phrase belongs only to the fiction/outliner case above).
    - **Plantser:** "Start with `/storyforge:book-conceptualizer` → then `/storyforge:plot-architect` for a chapter spine matching your structure type"
    - **Discovery:** "Start with `/storyforge:book-conceptualizer` (concept only) → then `/storyforge:rolling-planner` before each writing session. Skip `plot-architect`."

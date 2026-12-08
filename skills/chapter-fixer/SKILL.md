@@ -47,7 +47,7 @@ checker is normally re-run to confirm the fix landed.
    a regression, not a fix (same standard chapter-humanizer and manuscript-checker apply). If
    `author_slug` is empty or this call returns an `error` key, skip profile context and proceed —
    don't block the fix pass on it (same tolerance manuscript-checker Step 1b applies).
-3. **Book CLAUDE.md** — MCP `get_book_claudemd(book_slug)`. **Why:** CLAUDE.md Rule 17 requires
+3. **Book CLAUDE.md** — MCP `get_book_claudemd(book_slug)`. **Why:** Important Rule 17 (`reference/plugin-spec.md`) requires
    this before writing or reviewing a chapter — a `book_rule_violation` finding can't be verified
    against the actual rule text without it, and a proposed replacement could unknowingly break a
    *different* book rule. A book with no CLAUDE.md file yet returns whatever DB-rendered
