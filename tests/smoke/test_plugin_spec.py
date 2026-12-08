@@ -74,6 +74,24 @@ def root_pointers(text: str) -> list[str]:
     return hits
 
 
+def is_routed(name: str, routing: str) -> bool:
+    """True if ``routing`` invokes the skill ``name`` itself, not one it prefixes."""
+    return re.search(rf"/storyforge:{re.escape(name)}(?![\w-])", routing) is not None
+
+
+@pytest.mark.parametrize(
+    ("name", "routing", "expected"),
+    [
+        ("chapter-writer", "| Write | `/storyforge:chapter-writer` |", True),
+        ("chapter-writer", "`/storyforge:chapter-writer`, then review", True),
+        ("chapter-write", "| Write | `/storyforge:chapter-writer` |", False),
+        ("chapter-writer", "| Memoir | `/storyforge:chapter-writer-memoir` |", False),
+    ],
+)
+def test_is_routed_matches_whole_skill_name(name: str, routing: str, expected: bool) -> None:
+    assert is_routed(name, routing) is expected
+
+
 @pytest.mark.parametrize(
     "sample",
     [
@@ -163,6 +181,6 @@ def test_every_user_invocable_skill_is_routed() -> None:
         name = skill.parent.name
         if name in UNROUTED_SKILLS:
             continue
-        if f"/storyforge:{name}" not in routing:
+        if not is_routed(name, routing):
             unrouted.append(name)
     assert not unrouted, f"Add these skills to '## Skill Routing' in plugin-spec.md: {unrouted}"
