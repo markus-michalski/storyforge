@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing yet
 
 ### Fixed
-- Nothing yet
+- `reference/plugin-spec.md` no longer claims that skills ignore `book_category` or that craft references are filtered by frontmatter in a later phase; it states how skills branch on the category today
 
 ### Security
 - Nothing yet

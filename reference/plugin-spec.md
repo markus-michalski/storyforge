@@ -43,7 +43,7 @@ Resolve the path from a skill via MCP `get_book_category_dir(category)`.
 
 `book_category` is **orthogonal** to `book_type` (length class: `short-story | novelette | novella | novel | epic`). A "memoir novella" is valid; the two fields don't constrain each other.
 
-Phase 1 (#54–#56, #67) adds the field plus knowledge scaffold. Skill branching by category lands in Phase 2+ (epic #97). Until those phases ship, all skills behave the same regardless of `book_category`.
+Skills branch on `book_category` (epic #97, complete): category-specific skills come as fiction/memoir pairs that refuse the other category and route to their twin, and shared skills switch to a memoir mode on the field. See Important Rule 20, "Memoir Workflows" and the load lists under "Craft Knowledge Base".
 
 ## Skill Routing
 
@@ -305,7 +305,7 @@ Books can combine 1-3 genres.
 
 Each doc in `reference/craft/` carries a `book_categories: [...]` frontmatter (Issue #56) that declares whether it applies to `[fiction]`, `[fiction, memoir]`, or other future categories. Most apply to both; the five fiction-only docs (`character-creation`, `character-arcs`, `plot-craft`, `world-building`, `theme-development`) are tagged `[fiction]` because memoir handles those concerns differently (see `book_categories/memoir/craft/real-people-ethics.md` and, for theme specifically, `book_categories/memoir/craft/memoir-theme-development.md` — Issue #371).
 
-Skills MUST load relevant craft references before generating creative content. Until Phase 2+ wires automatic filtering by `book_category`, skills should also manually skip docs whose frontmatter excludes the current category.
+Skills MUST load relevant craft references before generating creative content. Each skill names its loads per category (list below); nothing filters by frontmatter automatically, so a skill must not load a doc whose `book_categories` frontmatter excludes the current book's category.
 
 - `book-conceptualizer` → fiction loads: theme-development, story-structure, plot-craft, conflict-types. Memoir loads (via `book_categories/memoir/craft/`): memoir-theme-development, memoir-structure-types, emotional-truth, scene-vs-summary, real-people-ethics, memoir-anti-ai-patterns. Memoir replaces Phase 3 (Conflict) with Phase 3 (Scope).
 - `chapter-writer` → both modes load: chapter-construction, dialog-craft, show-dont-tell, pacing-guide, anti-ai-patterns, prose-style, simile-discipline. Fiction adds: genre craft, `world/setting.md` (Travel Matrix), `canon_brief` from DB (Issue #297 — replaces direct `plot/canon-log.md` read). Memoir uses same DB-backed `canon_brief` (replaces direct `plot/people-log.md` read); adds: `book_categories/memoir/craft/scene-vs-summary.md`, `emotional-truth.md`, `memoir-anti-ai-patterns.md`, `real-people-ethics.md`, `plot/structure.md` (structure_type). Both modes enforce consent gate via `consent_status_warnings` — refused-tier warnings halt drafting (#57).
