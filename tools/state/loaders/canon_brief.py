@@ -216,8 +216,10 @@ def _filter_pov(facts: list[dict[str, Any]], pov_name_lower: str) -> list[dict[s
 def _pov_warnings(pov_name_lower: str) -> list[str]:
     if not pov_name_lower:
         return [
-            ("pov_character not set on chapter — pov_relevant_facts cannot be filtered. "
-            "Add pov_character to the chapter README frontmatter.")
+            (
+                "pov_character not set on chapter — pov_relevant_facts cannot be filtered. "
+                "Add pov_character to the chapter README frontmatter."
+            )
         ]
     return []
 

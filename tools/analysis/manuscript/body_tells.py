@@ -95,7 +95,11 @@ def _state_signal_indices(tokens: list[str]) -> list[int]:
     """
     indices: list[int] = []
     for i, tok in enumerate(tokens):
-        if tok in BODY_STATE_VERBS or tok in BODY_STATE_ADJECTIVES or tok in BODY_STATE_COME_DOWN and i + 1 < len(tokens) and tokens[i + 1] == "down":
+        if (
+            tok in BODY_STATE_VERBS
+            or tok in BODY_STATE_ADJECTIVES
+            or (tok in BODY_STATE_COME_DOWN and i + 1 < len(tokens) and tokens[i + 1] == "down")
+        ):
             indices.append(i)
     return indices
 

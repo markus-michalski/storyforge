@@ -151,10 +151,14 @@ def format_report(report: dict[str, Any], *, entry_bar: float, overall_bar: floa
         "# AI-tell catalog false-positive report",
         "",
         f"- Corpus: {report['files']} files, {report['words']:,} words",
-        (f"- Catalog hits: {report['catalog_hits']} "
-        f"({report['overall_per_5k']} per {WORDS_PER_UNIT:,} words; overall bar {overall_bar})"),
-        (f"- Entries: {len(report['entries'])}, above the per-entry bar ({entry_bar} per "
-        f"{WORDS_PER_UNIT:,} words): {len(flagged)}"),
+        (
+            f"- Catalog hits: {report['catalog_hits']} "
+            f"({report['overall_per_5k']} per {WORDS_PER_UNIT:,} words; overall bar {overall_bar})"
+        ),
+        (
+            f"- Entries: {len(report['entries'])}, above the per-entry bar ({entry_bar} per "
+            f"{WORDS_PER_UNIT:,} words): {len(flagged)}"
+        ),
     ]
     if report["other_hits"]:
         other = ", ".join(f"{k}: {v}" for k, v in sorted(report["other_hits"].items()))

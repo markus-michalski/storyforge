@@ -210,8 +210,10 @@ def _extract_heuristic_all(text: str) -> dict[str, Any]:
         "changed_facts": changed_facts,
         "extraction_method": "heuristic",
         "warnings": [
-            ("Log has no ## Chapter NN section headers — heuristic extraction used. "
-            "chapter_num will be 0 for all imported facts.")
+            (
+                "Log has no ## Chapter NN section headers — heuristic extraction used. "
+                "chapter_num will be 0 for all imported facts."
+            )
         ],
     }
 

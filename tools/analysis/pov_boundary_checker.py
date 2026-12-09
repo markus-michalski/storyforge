@@ -213,8 +213,10 @@ def _build_options(
     """
     return [
         f"(a) Move into dialog by a character who would know ({domain} expert).",
-        (f"(b) Reframe as {pov_name}'s lay observation — what would they "
-        "actually notice without the technical vocabulary?"),
+        (
+            f"(b) Reframe as {pov_name}'s lay observation — what would they "
+            "actually notice without the technical vocabulary?"
+        ),
         "(c) Cut entirely if it does not earn its place.",
     ]
 
