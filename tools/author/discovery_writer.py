@@ -150,8 +150,8 @@ def remove_book_rule_after_promotion(
 
 
 __all__ = [
+    "VALID_SECTIONS",
     "MarkersNotFoundError",
     "RemovalResult",
-    "VALID_SECTIONS",
     "remove_book_rule_after_promotion",
 ]

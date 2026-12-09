@@ -16,7 +16,6 @@ from pathlib import Path
 
 from tools.state.loaders.pov_state import extract_pov_state
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -475,7 +474,7 @@ class TestPriorChapterScan:
 
 class TestBriefIntegration:
     def test_brief_includes_pov_character_state_key(self, tmp_path: Path):
-        from tests.state.test_chapter_writing_brief import _setup_book, _make_chapter, _add_character
+        from tests.state.test_chapter_writing_brief import _add_character, _make_chapter, _setup_book
         from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         book, plugin_root = _setup_book(tmp_path)
@@ -492,7 +491,7 @@ class TestBriefIntegration:
         assert "pov_character_state" in brief
 
     def test_brief_state_schema_has_required_keys(self, tmp_path: Path):
-        from tests.state.test_chapter_writing_brief import _setup_book, _make_chapter, _add_character
+        from tests.state.test_chapter_writing_brief import _add_character, _make_chapter, _setup_book
         from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         book, plugin_root = _setup_book(tmp_path)
@@ -511,7 +510,7 @@ class TestBriefIntegration:
             assert key in state
 
     def test_brief_state_is_json_serializable(self, tmp_path: Path):
-        from tests.state.test_chapter_writing_brief import _setup_book, _make_chapter, _add_character
+        from tests.state.test_chapter_writing_brief import _add_character, _make_chapter, _setup_book
         from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         book, plugin_root = _setup_book(tmp_path)
@@ -531,7 +530,7 @@ class TestBriefIntegration:
 
     def test_brief_state_placed_after_inventory(self, tmp_path: Path):
         """pov_character_state appears directly after pov_character_inventory in the dict."""
-        from tests.state.test_chapter_writing_brief import _setup_book, _make_chapter, _add_character
+        from tests.state.test_chapter_writing_brief import _add_character, _make_chapter, _setup_book
         from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         book, plugin_root = _setup_book(tmp_path)
@@ -593,6 +592,7 @@ class TestSnapshotDbTier:
     def test_environmental_limiters_json_from_snapshot_db(self, tmp_path: Path, monkeypatch):
         """environmental_limiters stored as JSON array (new format since #469 fix)."""
         import json
+
         import tools.db.connection as _db_conn
         from tools.db.character_snapshots import upsert_snapshot
         from tools.db.connection import get_db_slug_for_book, open_canon_db

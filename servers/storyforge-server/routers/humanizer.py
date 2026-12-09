@@ -81,7 +81,7 @@ def _tone_unenforced_warnings(book_path: Path) -> list[str]:
 
     try:
         _patterns, unenforced = load_tone_banned_patterns(book_path)
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
     return [
         f"plot/tone.md banned pattern is advisory, not machine-checkable (no backticked phrase): {b}"

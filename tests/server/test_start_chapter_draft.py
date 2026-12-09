@@ -20,7 +20,6 @@ from unittest.mock import patch
 import pytest
 import yaml
 
-
 # ---------------------------------------------------------------------------
 # Fixtures (mirrored from other integration tests)
 # ---------------------------------------------------------------------------
@@ -44,6 +43,7 @@ def mock_config(content_root: Path):
     }
 
     import routers._app as server_mod
+
     import tools.db.connection as db_conn_mod
     from tools.state import indexer as indexer_mod
 
@@ -66,7 +66,7 @@ def mock_config(content_root: Path):
 
 
 @pytest.fixture
-def server_module(mock_config):  # noqa: F811
+def server_module(mock_config):
     import server as server_mod
 
     return server_mod

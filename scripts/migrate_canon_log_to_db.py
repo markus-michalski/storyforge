@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Migrate plot/canon-log.md (and people-log.md) → SQLite canon_facts table.
 
 Fixes Issue #297: replaces the broken parser from #280 that only handled the
@@ -25,15 +24,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools.db.canon_facts import insert_fact  # noqa: E402
-from tools.db.connection import (  # noqa: E402
+from tools.db.canon_facts import insert_fact
+from tools.db.connection import (
     get_book_num,
     get_db_slug_for_book,
     open_canon_db,
 )
-from tools.shared.config import load_config  # noqa: E402
-from tools.shared.paths import find_projects  # noqa: E402
-from tools.state.loaders.canon_log_extractor import extract_all_facts  # noqa: E402
+from tools.shared.config import load_config
+from tools.shared.paths import find_projects
+from tools.state.loaders.canon_log_extractor import extract_all_facts
 
 DRY_RUN = "--execute" not in sys.argv
 

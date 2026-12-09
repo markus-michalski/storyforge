@@ -6,8 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.canon import add_canon_fact
 
 

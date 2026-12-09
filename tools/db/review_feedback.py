@@ -95,13 +95,13 @@ def insert_feedback(
     _check(book_category, VALID_CATEGORIES, "book_category")
 
     if not isinstance(genres, str):
-        raise ValueError("genres must be a string (comma-separated slugs, may be empty)")
+        raise ValueError("genres must be a string (comma-separated slugs, may be empty)")  # noqa: TRY004  ValueError is this API's documented contract
     for name, value in (
         ("comment_text", comment_text), ("before_text", before_text),
         ("after_text", after_text), ("proposal_text", proposal_text),
     ):
         if not isinstance(value, str):
-            raise ValueError(f"{name} must be a string")
+            raise ValueError(f"{name} must be a string")  # noqa: TRY004  ValueError is this API's documented contract
 
     texts = (comment_text, before_text, after_text, proposal_text)
     if not any(t.strip() for t in texts):
@@ -225,7 +225,7 @@ def mark_feedback(
     """
     _check(status, TERMINAL_STATUSES, "status")
     if isinstance(ids, (str, bytes)):
-        raise ValueError("ids must be an iterable of integers, not a string")
+        raise ValueError("ids must be an iterable of integers, not a string")  # noqa: TRY004  ValueError is this API's documented contract
     id_list = list(ids)
     if not id_list:
         return 0

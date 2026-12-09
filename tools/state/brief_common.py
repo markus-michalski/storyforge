@@ -25,7 +25,6 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-
 # ---------------------------------------------------------------------------
 # Error recorder (mirrors chapter_writing_brief._Recorder, which keeps its
 # own independent copy — that assembler never reached into review_brief.py's
@@ -42,7 +41,7 @@ class Recorder:
     def run(self, component: str, fn, default):
         try:
             return fn()
-        except Exception as exc:  # pylint: disable=broad-except
+        except Exception as exc:  # noqa: BLE001  # pylint: disable=broad-except
             self.errors.append(
                 {
                     "component": component,

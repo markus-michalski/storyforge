@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing yet
 
 ### Changed
-- Nothing yet
+- resolve all ruff findings and lift the `ruff<0.17` cap, pinning ruff 0.17.6 (#701)
 
 ### Deprecated
 - Nothing yet

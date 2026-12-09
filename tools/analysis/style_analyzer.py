@@ -6,7 +6,6 @@ import re
 from collections import Counter
 from typing import Any
 
-
 # Common AI-tell words — the banned list
 AI_TELL_WORDS = {
     "delve",

@@ -24,7 +24,6 @@ import pytest
 from tools.state.indexer import _scan_chapters
 from tools.state.parsers import parse_chapter_readme
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -58,7 +57,7 @@ def mock_config(content_root: Path):
 
 
 @pytest.fixture
-def server_module(mock_config):  # noqa: F811
+def server_module(mock_config):
     import server as server_mod
 
     return server_mod

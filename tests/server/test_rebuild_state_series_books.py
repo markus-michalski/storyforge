@@ -32,6 +32,7 @@ def mock_config(content_root: Path):
     }
 
     import routers._app as server_mod
+
     import tools.db.connection as db_conn_mod
     from tools.state import indexer as indexer_mod
 

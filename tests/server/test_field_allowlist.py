@@ -11,12 +11,9 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-
 # ---------------------------------------------------------------------------
 # Fixtures (mirrors test_update_field.py setup)
 # ---------------------------------------------------------------------------
-
-
 import pytest
 
 
@@ -38,6 +35,7 @@ def mock_config(content_root: Path):
     }
 
     import routers._app as server_mod
+
     from tools.state import indexer as indexer_mod
 
     fake_state_path = content_root / "_cache" / "state.json"

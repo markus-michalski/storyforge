@@ -19,7 +19,6 @@ from pathlib import Path
 
 from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

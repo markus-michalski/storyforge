@@ -5,9 +5,10 @@ instead of manually editing canon-log.md.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
+
+from mcp.types import ToolAnnotations
 
 import tools.db.connection as _db_conn
 from tools.db.canon_facts import insert_fact

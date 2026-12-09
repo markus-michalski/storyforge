@@ -18,11 +18,9 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.authors import harvest_book_rules
-from routers.claudemd import init_book_claudemd, append_book_rule
-
+from routers.claudemd import append_book_rule, init_book_claudemd
 
 # ---------------------------------------------------------------------------
 # Fixtures

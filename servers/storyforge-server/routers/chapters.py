@@ -6,11 +6,12 @@ chapter metadata into the canonical ``chapter.yaml`` (Issue #16).
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import os
 from pathlib import Path
+
+from mcp.types import ToolAnnotations
 
 from tools.analysis.tactical_checker import (
     verify_tactical_setup as _verify_tactical_setup_impl,
@@ -37,6 +38,8 @@ from tools.state.parsers import (
 from tools.state.promises import (
     Promise,
     parse_promises_section,
+)
+from tools.state.promises import (
     upsert_promises as _upsert_promises_impl,
 )
 from tools.state.review_brief import build_review_brief as _build_review_brief_impl
@@ -522,7 +525,7 @@ def register_chapter_promises(
             )
             for p in promises
         ]
-    except Exception as exc:  # malformed input
+    except Exception as exc:  # noqa: BLE001  # malformed input
         return json.dumps({"error": f"Invalid promise input: {exc}"})
 
     try:

@@ -3,15 +3,15 @@
 from pathlib import Path
 
 from tools.state.parsers import (
-    parse_author_profile,
-    parse_frontmatter,
-    parse_book_readme,
-    parse_chapter_readme,
-    parse_character_file,
-    count_words_in_file,
     _normalize_book_status,
     _normalize_chapter_status,
     _normalize_character_status,
+    count_words_in_file,
+    parse_author_profile,
+    parse_book_readme,
+    parse_chapter_readme,
+    parse_character_file,
+    parse_frontmatter,
 )
 
 
@@ -37,12 +37,12 @@ class TestParseFrontmatter:
 
     def test_invalid_yaml(self):
         text = "---\n: invalid: yaml: [[\n---\n\nBody."
-        meta, body = parse_frontmatter(text)
+        meta, _body = parse_frontmatter(text)
         assert meta == {}
 
     def test_frontmatter_with_lists(self):
         text = "---\ngenres:\n  - horror\n  - fantasy\ntone:\n  - sarcastic\n---\n\nBody."
-        meta, body = parse_frontmatter(text)
+        meta, _body = parse_frontmatter(text)
         assert meta["genres"] == ["horror", "fantasy"]
         assert meta["tone"] == ["sarcastic"]
 

@@ -20,7 +20,6 @@ import pytest
 
 from tools.export import pandoc
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -104,7 +103,7 @@ class TestFontValidation:
         ],
     )
     def test_accepts_legitimate_font(self, font, mock_subprocess, tmp_path: Path):
-        mock_run, output = mock_subprocess
+        _mock_run, output = mock_subprocess
         result = pandoc.generate_pdf(tmp_path / "in.md", output, "T", "A", font=font)
         assert result["success"] is True
 
@@ -148,7 +147,7 @@ class TestFontValidation:
 class TestFontSizeValidation:
     @pytest.mark.parametrize("size", ["10pt", "11pt", "12pt", "9pt", "14pt"])
     def test_accepts_valid_size(self, size, mock_subprocess, tmp_path: Path):
-        mock_run, output = mock_subprocess
+        _mock_run, output = mock_subprocess
         result = pandoc.generate_pdf(tmp_path / "in.md", output, "T", "A", font_size=size)
         assert result["success"] is True
 
@@ -174,7 +173,7 @@ class TestFontSizeValidation:
 class TestMarginValidation:
     @pytest.mark.parametrize("margin", ["1in", "2.5cm", "20mm", "0.5in", "1.25in", "30mm"])
     def test_accepts_valid_margin(self, margin, mock_subprocess, tmp_path: Path):
-        mock_run, output = mock_subprocess
+        _mock_run, output = mock_subprocess
         result = pandoc.generate_pdf(tmp_path / "in.md", output, "T", "A", margin=margin)
         assert result["success"] is True
 
@@ -298,7 +297,7 @@ def mock_epub_subprocess(tmp_path: Path):
 
 class TestGenerateEpub:
     def test_success(self, mock_epub_subprocess, tmp_path: Path):
-        mock_run, output = mock_epub_subprocess
+        _mock_run, output = mock_epub_subprocess
         result = pandoc.generate_epub(tmp_path / "in.md", output, "My Book", "Author")
         assert result["success"] is True
         assert "path" in result

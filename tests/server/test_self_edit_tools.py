@@ -8,11 +8,11 @@ import sys
 from pathlib import Path
 
 import pytest
+from routers import _app
+from routers.feedback import get_self_edit_hunks, list_raw_drafts, read_raw_draft, refresh_draft_baseline
 
-import routers._app as _app
 import tools.db.connection as conn_mod
 import tools.shared.config as config_mod
-from routers.feedback import get_self_edit_hunks, list_raw_drafts, read_raw_draft, refresh_draft_baseline
 from tools.state import draft_snapshots as ds
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -232,6 +232,7 @@ class TestHookScript:
         return subprocess.run(
             [sys.executable, str(PLUGIN_ROOT / "hooks" / "snapshot_draft.py"), mode],
             input=json.dumps(payload), capture_output=True, text=True, env=envs, timeout=30,
+            check=False,
         )
 
     def test_hook_writes_the_baseline_and_never_blocks(self, env):
@@ -253,6 +254,7 @@ class TestHookScript:
             proc = subprocess.run(
                 [sys.executable, str(PLUGIN_ROOT / "hooks" / "snapshot_draft.py")],
                 input=raw, capture_output=True, text=True, env=envs, timeout=30,
+                check=False,
             )
             assert proc.returncode == 0
 

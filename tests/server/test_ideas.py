@@ -20,7 +20,6 @@ import pytest
 from tools.state.indexer import _scan_ideas_dir
 from tools.state.parsers import parse_frontmatter
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -56,7 +55,7 @@ def mock_config(content_root: Path):
 
 
 @pytest.fixture
-def server_module(mock_config):  # noqa: F811
+def server_module(mock_config):
     """Return the storyforge server module with config mocked."""
     import server as server_mod
 

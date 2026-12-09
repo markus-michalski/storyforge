@@ -46,15 +46,19 @@ from tools.analysis.timeline_validator import parse_plot_timeline
 from tools.db.brief_helpers import load_canon_facts_for_brief
 from tools.db.character_snapshots import get_all_latest_snapshots
 from tools.db.connection import get_book_num, get_db_slug_for_book, open_canon_db
+from tools.state import brief_common as _brief_common_module
 from tools.state.brief_common import (
     Recorder as _Recorder,
+)
+from tools.state.brief_common import (
     cap_canon_facts as _cap_canon_facts,
+)
+from tools.state.brief_common import (
     cap_group as _cap_group,
 )
 from tools.state.chapter_timeline_parser import parse_chapter_timeline_grid
 from tools.state.parsers import parse_frontmatter
 from tools.state.review_brief import _CHAPTER_NUM_RE, _parse_travel_matrix
-from tools.state import brief_common as _brief_common_module
 
 # Quarter of review_brief's char budget (Issue #504 review finding F2 —
 # originally a half, tightened further): this brief carries THREE capped

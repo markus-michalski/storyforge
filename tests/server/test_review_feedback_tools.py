@@ -6,8 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.feedback import (
     discard_feedback,
     get_voice_candidates,
@@ -16,6 +15,7 @@ from routers.feedback import (
     mark_feedback_harvested,
     set_feedback_classification,
 )
+
 from tools.db.connection import open_authors_db
 from tools.db.review_feedback import get_feedback, list_feedback
 
@@ -82,11 +82,11 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
 
 def _log(**kw) -> dict:
-    args = dict(
-        book_slug="firelight", chapter_slug="01-arrival", source_skill="reviewer",
-        decision="accepted", comment_text="zu verschwurbelt",
-        before_text="The silence held the room.", after_text="Nobody spoke.",
-    )
+    args = {
+        "book_slug": "firelight", "chapter_slug": "01-arrival", "source_skill": "reviewer",
+        "decision": "accepted", "comment_text": "zu verschwurbelt",
+        "before_text": "The silence held the room.", "after_text": "Nobody spoke.",
+    }
     args.update(kw)
     return json.loads(log_review_feedback(**args))
 
@@ -512,6 +512,7 @@ class TestCandidatePrivacyAndErrors:
 
     def test_vocabulary_failure_returns_error(self, env, monkeypatch):
         import routers.feedback as fb
+
         from tools.analysis.voice_dimensions import VoiceDimensionError
 
         def boom(rows):

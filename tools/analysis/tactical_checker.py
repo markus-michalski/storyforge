@@ -23,7 +23,6 @@ from typing import Any
 
 from tools.state.parsers import parse_frontmatter
 
-
 # ---------------------------------------------------------------------------
 # Tactical-scene detection
 # ---------------------------------------------------------------------------
@@ -96,12 +95,7 @@ def is_tactical_scene(scene_text: str) -> bool:
     for phrase in _TACTICAL_PHRASES:
         if phrase in lowered:
             return True
-    if re.search(
-        r"\b(?:" + "|".join(_TACTICAL_WORD_KEYWORDS) + r")\b",
-        lowered,
-    ):
-        return True
-    return False
+    return bool(re.search(r"\b(?:" + "|".join(_TACTICAL_WORD_KEYWORDS) + r")\b", lowered))
 
 
 # ---------------------------------------------------------------------------

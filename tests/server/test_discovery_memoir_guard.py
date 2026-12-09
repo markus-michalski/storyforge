@@ -11,9 +11,9 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.authors import write_author_discovery
+
 from tools.shared.person_names import person_name_hit
 
 BOOKS = {

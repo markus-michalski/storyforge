@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Measure how often the English AI-tell catalog fires on human-written prose.
 
 Runs every enforced entry of ``reference/craft/anti-ai-patterns.md`` — the
@@ -39,7 +38,7 @@ PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 if str(PLUGIN_ROOT) not in sys.path:
     sys.path.insert(0, str(PLUGIN_ROOT))
 
-from tools.analysis.humanizer_scan import load_patterns, scan_draft  # noqa: E402
+from tools.analysis.humanizer_scan import load_patterns, scan_draft
 
 WORDS_PER_UNIT = 5000
 DEFAULT_OVERALL_BAR = 1.0  # hits per 5,000 words, all catalog entries together
@@ -152,10 +151,10 @@ def format_report(report: dict[str, Any], *, entry_bar: float, overall_bar: floa
         "# AI-tell catalog false-positive report",
         "",
         f"- Corpus: {report['files']} files, {report['words']:,} words",
-        f"- Catalog hits: {report['catalog_hits']} "
-        f"({report['overall_per_5k']} per {WORDS_PER_UNIT:,} words; overall bar {overall_bar})",
-        f"- Entries: {len(report['entries'])}, above the per-entry bar ({entry_bar} per "
-        f"{WORDS_PER_UNIT:,} words): {len(flagged)}",
+        (f"- Catalog hits: {report['catalog_hits']} "
+        f"({report['overall_per_5k']} per {WORDS_PER_UNIT:,} words; overall bar {overall_bar})"),
+        (f"- Entries: {len(report['entries'])}, above the per-entry bar ({entry_bar} per "
+        f"{WORDS_PER_UNIT:,} words): {len(flagged)}"),
     ]
     if report["other_hits"]:
         other = ", ".join(f"{k}: {v}" for k, v in sorted(report["other_hits"].items()))

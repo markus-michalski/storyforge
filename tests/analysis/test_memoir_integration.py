@@ -21,7 +21,6 @@ from tools.analysis.memoir_ethics import check_consent
 from tools.state.continuity_brief import build_continuity_brief
 from tools.state.review_brief import build_review_brief
 
-
 # ---------------------------------------------------------------------------
 # Shared helpers
 # ---------------------------------------------------------------------------

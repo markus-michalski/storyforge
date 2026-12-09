@@ -787,7 +787,7 @@ def _query_author_discoveries(
             (author_slug, discovery_type),
         ).fetchall()
         return [r["text"] for r in rows]
-    except Exception as exc:  # pragma: no cover
+    except Exception as exc:  # noqa: BLE001  # pragma: no cover
         print(
             f"[banlist_loader] could not read author_discoveries for "
             f"'{author_slug}' [{discovery_type}]: {exc}",

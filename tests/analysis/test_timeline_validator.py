@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import Path
 
 from tools.analysis.timeline_validator import (
+    _ISO_DATE_RE,
     CalendarEvent,
     PhraseMatch,
     TimelineCalendar,
@@ -22,13 +23,11 @@ from tools.analysis.timeline_validator import (
     _extract_month_day,
     _find_phrase_matches,
     _find_scene_at_line,
-    _ISO_DATE_RE,
     _resolve_phrase_dates,
     parse_plot_timeline,
     validate_timeline,
 )
 from tools.timeline_anchor import ChapterAnchor, TimePoint
-
 
 # ---------------------------------------------------------------------------
 # Test helpers

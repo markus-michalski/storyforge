@@ -48,7 +48,7 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
 def parse_book_readme(path: Path) -> dict[str, Any]:
     """Parse a book project README.md into structured data."""
     text = path.read_text(encoding="utf-8")
-    meta, body = parse_frontmatter(text)
+    meta, _body = parse_frontmatter(text)
 
     return {
         "slug": path.parent.name,
@@ -142,7 +142,7 @@ def _parse_bool_flag(value: Any) -> bool:
 def parse_character_file(path: Path) -> dict[str, Any]:
     """Parse a character markdown file into structured data."""
     text = path.read_text(encoding="utf-8")
-    meta, body = parse_frontmatter(text)
+    meta, _body = parse_frontmatter(text)
 
     return {
         "slug": path.stem,
@@ -227,7 +227,7 @@ def parse_person_file(path: Path) -> dict[str, Any]:
     surfaces what is on disk.
     """
     text = path.read_text(encoding="utf-8")
-    meta, body = parse_frontmatter(text)
+    meta, _body = parse_frontmatter(text)
 
     return {
         "slug": path.stem,
@@ -306,7 +306,7 @@ def parse_author_profile(path: Path) -> dict[str, Any]:
 def parse_series_readme(path: Path) -> dict[str, Any]:
     """Parse a series README.md into structured data."""
     text = path.read_text(encoding="utf-8")
-    meta, body = parse_frontmatter(text)
+    meta, _body = parse_frontmatter(text)
 
     return {
         "slug": path.parent.name,

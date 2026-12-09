@@ -15,12 +15,12 @@ from tools.shared.config import (
     get_book_categories_dir,
     get_content_root,
     get_genres_dir,
-    get_user_genres_dir,
     get_plugin_root,
     get_post_processing_tool,
     get_reference_dir,
     get_review_handle,
     get_templates_dir,
+    get_user_genres_dir,
     load_config,
 )
 

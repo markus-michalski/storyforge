@@ -84,6 +84,7 @@ def check_pandoc() -> dict[str, Any]:
             capture_output=True,
             text=True,
             timeout=10,
+            check=False,
         )
         version = result.stdout.splitlines()[0] if result.stdout else "unknown"
         return {"installed": True, "version": version}
@@ -99,6 +100,7 @@ def check_calibre() -> dict[str, Any]:
             capture_output=True,
             text=True,
             timeout=10,
+            check=False,
         )
         version = result.stdout.strip() if result.stdout else "unknown"
         return {"installed": True, "version": version}
@@ -135,7 +137,7 @@ def generate_epub(
         if css_path and css_path.exists():
             cmd.extend(["--css", str(css_path)])
 
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
     finally:
         meta_path.unlink(missing_ok=True)
 
@@ -186,7 +188,7 @@ def generate_pdf(
             "documentclass=book",
         ]
 
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300, check=False)
     finally:
         meta_path.unlink(missing_ok=True)
 
@@ -211,7 +213,7 @@ def generate_mobi(
         return {"success": False, "error": f"EPUB not found: {epub_path}"}
 
     cmd = ["ebook-convert", str(epub_path), str(output_path)]
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
 
     if result.returncode != 0:
         return {"success": False, "error": result.stderr}

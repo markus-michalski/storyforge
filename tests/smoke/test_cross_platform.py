@@ -170,7 +170,7 @@ def test_build_fake_windows_venv_produces_a_runnable_interpreter(tmp_path):
     _build_fake_windows_venv(home)
     python_copy = home / ".storyforge" / "venv" / "Scripts" / "python.exe"
 
-    result = subprocess.run([str(python_copy), "-c", "print('OK')"], capture_output=True, text=True, timeout=10)
+    result = subprocess.run([str(python_copy), "-c", "print('OK')"], capture_output=True, text=True, timeout=10, check=False)
     assert result.returncode == 0, f"copied interpreter failed to start: {result.stderr}"
     assert "OK" in result.stdout
 
@@ -191,7 +191,7 @@ def test_run_server_wrapper_actually_launches_python():
             env = {**os.environ, "HOME": str(home)}
             cmd = [str(RUN_SERVER), "-c", "print('OK')"]
 
-        result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=10, check=False)
         assert result.returncode == 0, f"wrapper failed: {result.stderr}"
         assert "OK" in result.stdout
 
@@ -215,7 +215,7 @@ def test_run_server_wrapper_launches_a_real_hook_script():
             env = {**os.environ, "HOME": str(home)}
             cmd = [str(RUN_SERVER), str(VALIDATE_CHAPTER_HOOK)]
 
-        result = subprocess.run(cmd, input="", env=env, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(cmd, input="", env=env, capture_output=True, text=True, timeout=10, check=False)
         assert result.returncode == 0, f"hook launch via wrapper failed: {result.stderr}"
 
 

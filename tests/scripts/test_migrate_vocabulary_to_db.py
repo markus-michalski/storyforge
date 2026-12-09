@@ -14,7 +14,6 @@ from tools.author.vocabulary_parser import parse_vocabulary_banned_words
 from tools.db.author_discoveries import get_discoveries
 from tools.db.connection import ensure_authors_schema, open_db
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------

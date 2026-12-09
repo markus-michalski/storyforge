@@ -24,7 +24,6 @@ from tools.analysis.plot_logic import (
     detect_chekhov_guns,
 )
 
-
 # ---------------------------------------------------------------------------
 # Test-book builder — minimal scaffold for plot-logic tests
 # ---------------------------------------------------------------------------

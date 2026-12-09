@@ -1,15 +1,15 @@
 """Tests for StoryForge analysis tools."""
 
-from tools.analysis.word_counter import (
-    count_words,
-    estimate_reading_time,
-    analyze_sentence_lengths,
-)
 from tools.analysis.style_analyzer import (
-    scan_ai_tells,
-    scan_filter_words,
     analyze_dialog_ratio,
     check_paragraph_uniformity,
+    scan_ai_tells,
+    scan_filter_words,
+)
+from tools.analysis.word_counter import (
+    analyze_sentence_lengths,
+    count_words,
+    estimate_reading_time,
 )
 
 

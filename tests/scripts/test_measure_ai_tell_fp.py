@@ -54,7 +54,7 @@ class TestKnownHits:
 
     def test_bars(self):
         report = m.measure_texts([self.TEXT])
-        assert [e["label"] for e in m.flagged_entries(report, entry_bar=0.1)][0] == "Delve"
+        assert next(e["label"] for e in m.flagged_entries(report, entry_bar=0.1)) == "Delve"
         assert m.exceeds_bars(report, entry_bar=0.1, overall_bar=1.0)
         assert not m.exceeds_bars(report, entry_bar=1e9, overall_bar=1e9)
 

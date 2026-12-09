@@ -12,10 +12,8 @@ import sqlite3
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.claudemd import update_character_snapshot
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -335,9 +333,9 @@ class TestUpdateCharacterSnapshotSecurity:
     def test_rejects_traversal_via_character_slug(
         self, mock_config, content_root: Path, tmp_path: Path
     ):
-        from tools.shared.paths import resolve_project_path
-
         import pytest as _pytest
+
+        from tools.shared.paths import resolve_project_path
         with _pytest.raises(ValueError):
             resolve_project_path({"paths": {"content_root": str(content_root)}}, "../escape")
 

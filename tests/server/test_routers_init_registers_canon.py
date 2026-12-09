@@ -33,6 +33,7 @@ def test_importing_routers_package_alone_registers_canon_tool():
         capture_output=True,
         text=True,
         timeout=30,
+        check=False,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "True", (

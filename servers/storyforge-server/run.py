@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Entry point for the StoryForge MCP server.
 
 Interpreter selection happens in bin/run-server(.cmd) before this script runs —

@@ -11,6 +11,7 @@ part regardless of exact wording.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import ClassVar
 
 from tools.analysis.manuscript.body_tells import (
     _canonical_body_part,
@@ -46,7 +47,7 @@ class TestCanonicalBodyPart:
 class TestScanBodyStateTells:
     # Paraphrases of the same tension beat, taken from the issue repro —
     # deliberately share no 4-7 word n-gram with each other.
-    _PARAPHRASED_SHOULDER_LINES = [
+    _PARAPHRASED_SHOULDER_LINES: ClassVar[list[str]] = [
         "His shoulders came down instead, degree by degree.",
         "His shoulders squared, just slightly.",
         "But the tension in his shoulders eased, just slightly.",

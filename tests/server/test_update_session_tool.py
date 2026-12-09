@@ -13,9 +13,9 @@ import json
 from pathlib import Path
 
 import pytest
+from routers.state import get_session, update_session
 
 import tools.db.connection as conn_mod
-from routers.state import get_session, update_session
 
 
 @pytest.fixture

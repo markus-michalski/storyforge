@@ -117,7 +117,7 @@ def run(payload: dict[str, Any]) -> dict[str, Any]:
         try:
             impl[kind](config, book_slug, body)
             counts[kind] += 1
-        except Exception:
+        except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
             counts["errors"] += 1
 
     return {"book": book_slug, "counts": counts}
@@ -133,7 +133,7 @@ def main() -> None:
 
     try:
         result = run(payload)
-    except Exception as exc:  # pragma: no cover — belt-and-suspenders
+    except Exception as exc:  # noqa: BLE001  # pragma: no cover — belt-and-suspenders
         # Never fail compaction: log and continue.
         print(f"precompact_sync_claudemd error: {exc}", file=sys.stderr)
         sys.exit(0)

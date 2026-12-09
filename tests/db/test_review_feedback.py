@@ -29,18 +29,18 @@ def conn(tmp_path: Path):
 
 
 def _add(conn, **overrides) -> int | None:
-    kwargs = dict(
-        author_slug="ethan-cole",
-        book_slug="firelight",
-        chapter_slug="01-arrival",
-        source_skill="reviewer",
-        decision="accepted",
-        book_category="fiction",
-        genres="dark-fantasy,lgbtq",
-        comment_text="zu verschwurbelt",
-        before_text="The silence held the room like a held breath.",
-        after_text="Nobody spoke.",
-    )
+    kwargs = {
+        "author_slug": "ethan-cole",
+        "book_slug": "firelight",
+        "chapter_slug": "01-arrival",
+        "source_skill": "reviewer",
+        "decision": "accepted",
+        "book_category": "fiction",
+        "genres": "dark-fantasy,lgbtq",
+        "comment_text": "zu verschwurbelt",
+        "before_text": "The silence held the room like a held breath.",
+        "after_text": "Nobody spoke.",
+    }
     kwargs.update(overrides)
     return insert_feedback(conn, **kwargs)
 
@@ -140,8 +140,8 @@ class TestMemoirPrivacy:
             _add(conn, book_category="memoir", genres="")
 
     def test_memoir_duplicates_are_still_detected(self, conn):
-        kw = dict(book_category="memoir", genres="", dimension="hedging",
-                  direction="less", normalized_rule="No hedging.")
+        kw = {"book_category": "memoir", "genres": "", "dimension": "hedging",
+                  "direction": "less", "normalized_rule": "No hedging."}
         assert _add(conn, **kw) is not None
         assert _add(conn, **kw) is None
 

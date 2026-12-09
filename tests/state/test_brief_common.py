@@ -122,7 +122,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
             _changed_fact(31, fact_id=4, fact_text="newest"),
         ]
         budget_for_two = _wire_size(facts[0]) * 2 + 1
-        kept, truncated, total = cap_canon_facts(
+        kept, _truncated, _total = cap_canon_facts(
             facts, oldest_first=True, char_budget=budget_for_two
         )
         kept_texts = {f["fact"] for f in kept}
@@ -136,7 +136,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
         still holds."""
         facts = [_active_fact(4), _active_fact(31)]
         one_entry_size = _wire_size(facts[0]) + 1
-        kept, truncated, total = cap_canon_facts(
+        kept, truncated, _total = cap_canon_facts(
             facts, oldest_first=True, char_budget=one_entry_size
         )
         assert truncated is True
@@ -152,7 +152,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
         id tiebreak — chapter-level newest-first was already correct."""
         facts = [_changed_fact(4, fact_id=1), _changed_fact(31, fact_id=2)]
         one_entry_size = _wire_size(facts[0]) + 1
-        kept, truncated, total = cap_canon_facts(
+        kept, _truncated, _total = cap_canon_facts(
             facts, oldest_first=False, char_budget=one_entry_size
         )
         assert len(kept) == 1
@@ -163,7 +163,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
         through, must not crash — missing id is a valid input."""
         fact = _changed_fact(1, fact_id=0)
         del fact["id"]
-        kept, truncated, total = cap_canon_facts([fact], oldest_first=True)
+        kept, _truncated, _total = cap_canon_facts([fact], oldest_first=True)
         assert len(kept) == 1
 
     def test_non_numeric_id_does_not_crash(self) -> None:
@@ -177,7 +177,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
             {**_changed_fact(1, fact_id=0), "id": "not-a-number"},
             _changed_fact(2, fact_id=5),
         ]
-        kept, truncated, total = cap_canon_facts(facts, oldest_first=True)
+        kept, _truncated, _total = cap_canon_facts(facts, oldest_first=True)
         assert len(kept) == 2
 
     def test_non_int_castable_id_does_not_crash(self) -> None:
@@ -190,7 +190,7 @@ class TestChangedFactsRankNewestFirstRegardlessOfOldestFirst:
             {**_changed_fact(1, fact_id=0), "id": [1, 2]},
             _changed_fact(2, fact_id=5),
         ]
-        kept, truncated, total = cap_canon_facts(facts, oldest_first=True)
+        kept, _truncated, _total = cap_canon_facts(facts, oldest_first=True)
         assert len(kept) == 2
 
     def test_output_never_leaks_id_field(self) -> None:
@@ -220,7 +220,7 @@ class TestChapterUnattributedFactsKeepPriority:
         # actually exercise competition between the two rank dimensions.
         budget = _wire_size(unattributed) + _wire_size(changed[0]) * 3 + 1
 
-        kept, truncated, total = cap_canon_facts(facts, oldest_first=True, char_budget=budget)
+        kept, truncated, _total = cap_canon_facts(facts, oldest_first=True, char_budget=budget)
 
         kept_texts = {f["fact"] for f in kept}
         assert truncated is True
@@ -237,7 +237,7 @@ class TestChapterUnattributedFactsKeepPriority:
         facts = [unattributed] + changed
         budget = _wire_size(unattributed) + _wire_size(changed[0]) * 3 + 1
 
-        kept, truncated, total = cap_canon_facts(facts, oldest_first=False, char_budget=budget)
+        kept, _truncated, _total = cap_canon_facts(facts, oldest_first=False, char_budget=budget)
 
         kept_texts = {f["fact"] for f in kept}
         assert "MIGRATED-GLOBAL" in kept_texts
@@ -265,7 +265,7 @@ class TestCapCanonFactsBasics:
             {**_active_fact(1), "book_num": 2},
         ]
         one_entry_size = _wire_size(facts[0]) + 1
-        kept, truncated, total = cap_canon_facts(
+        kept, _truncated, _total = cap_canon_facts(
             facts, current_book_num=2, char_budget=one_entry_size
         )
         assert len(kept) == 1

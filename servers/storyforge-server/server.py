@@ -23,14 +23,13 @@ _server_dir = str(Path(__file__).resolve().parent)
 if _server_dir not in sys.path:
     sys.path.insert(0, _server_dir)
 
-from routers._app import _cache, mcp  # noqa: E402,F401
-import routers  # noqa: E402, F401
+import routers  # noqa: F401
+from routers._app import _cache, mcp  # noqa: F401
 
 # ---------------------------------------------------------------------------
 # Re-exports — tool surface for ``import server`` callers and tests.
 # ---------------------------------------------------------------------------
-
-from routers.authors import (  # noqa: E402, F401
+from routers.authors import (  # noqa: F401
     add_vocabulary_entry,
     create_author,
     delete_author,
@@ -44,7 +43,7 @@ from routers.authors import (  # noqa: E402, F401
     write_author_banned_phrase,
     write_author_discovery,
 )
-from routers.books import (  # noqa: E402, F401
+from routers.books import (  # noqa: F401
     count_words,
     find_book,
     get_book_full,
@@ -53,7 +52,10 @@ from routers.books import (  # noqa: E402, F401
     list_books,
     list_chapters,
 )
-from routers.chapters import (  # noqa: E402, F401
+from routers.canon import (  # noqa: F401
+    add_canon_fact,
+)
+from routers.chapters import (  # noqa: F401
     get_chapter_promises,
     get_chapter_writing_brief,
     get_continuity_brief,
@@ -64,7 +66,7 @@ from routers.chapters import (  # noqa: E402, F401
     start_chapter_draft,
     verify_tactical_setup,
 )
-from routers.claudemd import (  # noqa: E402, F401
+from routers.claudemd import (  # noqa: F401
     append_book_callback,
     append_book_rule,
     append_book_workflow,
@@ -76,12 +78,17 @@ from routers.claudemd import (  # noqa: E402, F401
     update_book_rule,
     update_character_snapshot,
 )
-from routers.creation import (  # noqa: E402, F401
+from routers.cover import (  # noqa: F401
+    get_cover_image,
+    get_post_processing_config,
+    import_cover_image,
+)
+from routers.creation import (  # noqa: F401
     create_book_structure,
     create_chapter,
     create_character,
 )
-from routers.feedback import (  # noqa: E402, F401
+from routers.feedback import (  # noqa: F401
     discard_feedback,
     get_self_edit_hunks,
     get_voice_candidates,
@@ -93,7 +100,7 @@ from routers.feedback import (  # noqa: E402, F401
     refresh_draft_baseline,
     set_feedback_classification,
 )
-from routers.gates import (  # noqa: E402, F401
+from routers.gates import (  # noqa: F401
     analyze_plot_logic,
     check_memoir_consent,
     run_pre_export_gates,
@@ -104,32 +111,32 @@ from routers.gates import (  # noqa: E402, F401
     validate_timeline_consistency,
     verify_callbacks,
 )
-from routers.humanizer import (  # noqa: E402, F401
+from routers.humanizer import (  # noqa: F401
     check_replacement_text,
     scan_chapter_ai_tells,
 )
-from routers.ideas import (  # noqa: E402, F401
+from routers.ideas import (  # noqa: F401
     create_idea,
     get_idea,
     list_ideas,
     promote_idea,
     update_idea,
 )
-from routers.memoir import (  # noqa: E402, F401
+from routers.memoir import (  # noqa: F401
     create_person,
     set_memoir_structure_type,
 )
-from routers.reference import (  # noqa: E402, F401
+from routers.reference import (  # noqa: F401
     get_craft_reference,
     get_genre,
     list_craft_references,
     list_genres,
 )
-from routers.scenes import (  # noqa: E402, F401
+from routers.scenes import (  # noqa: F401
     create_scene_list,
     update_scene,
 )
-from routers.series import (  # noqa: E402, F401
+from routers.series import (  # noqa: F401
     add_book_to_series,
     bootstrap_character_for_new_book,
     copy_recurring_chars_to_new_book,
@@ -140,15 +147,7 @@ from routers.series import (  # noqa: E402, F401
     read_tracker_for_bootstrap,
     write_series_evolution_section,
 )
-from routers.canon import (  # noqa: E402, F401
-    add_canon_fact,
-)
-from routers.cover import (  # noqa: E402, F401
-    get_cover_image,
-    get_post_processing_config,
-    import_cover_image,
-)
-from routers.state import (  # noqa: E402, F401
+from routers.state import (  # noqa: F401
     get_book_category_dir,
     get_review_handle_config,
     get_session,

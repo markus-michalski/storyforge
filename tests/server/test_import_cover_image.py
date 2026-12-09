@@ -8,9 +8,8 @@ import tempfile
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
 import routers.cover as cover_module
+from routers import _app
 from routers.cover import import_cover_image
 
 
@@ -810,6 +809,7 @@ class TestImportCoverImageDbFailureAfterCopy:
         dest = book_dir / "cover" / "art" / "cover.png"
 
         import routers.cover as cover_module
+
         from tools.db.connection import get_db_slug_for_book, open_canon_db
         from tools.db.cover_images import upsert_cover_image as real_upsert_cover_image
         from tools.shared.paths import resolve_project_path

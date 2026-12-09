@@ -16,7 +16,6 @@ import pytest
 
 from tools.analysis.memoir_ethics import check_consent, read_people_for_ethics
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

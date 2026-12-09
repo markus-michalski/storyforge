@@ -12,12 +12,11 @@ from pathlib import Path
 
 import pytest
 
-import scripts.migrate_canon_log_to_db as migrate_canon_log_to_db
 import tools.db.connection as _db_conn
+from scripts import migrate_canon_log_to_db
 from tools.db.canon_facts import insert_fact, query_facts
 from tools.db.connection import get_book_num, get_db_slug_for_book, open_canon_db
 from tools.state.loaders.canon_log_extractor import extract_all_facts
-
 
 # ---------------------------------------------------------------------------
 # Fixtures / helpers

@@ -14,8 +14,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.chapters import verify_tactical_setup
 from routers.gates import (
     check_memoir_consent,
@@ -25,7 +24,6 @@ from routers.gates import (
     validate_timeline_consistency,
     verify_callbacks,
 )
-
 
 REQUIRED_GATE_KEYS = {"status", "reasons", "findings", "metadata"}
 ALLOWED_STATUSES = {"PASS", "WARN", "FAIL"}

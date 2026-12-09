@@ -9,18 +9,27 @@ get_book_claudemd returns prose + DB-rendered sections combined.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import os
 from pathlib import Path
 from typing import Any
 
+from mcp.types import ToolAnnotations
+
 from tools.claudemd.manager import (
     append_callback as _append_callback_impl,
+)
+from tools.claudemd.manager import (
     append_rule as _append_rule_impl,
+)
+from tools.claudemd.manager import (
     append_workflow as _append_workflow_impl,
+)
+from tools.claudemd.manager import (
     get_claudemd as _get_claudemd_impl,
+)
+from tools.claudemd.manager import (
     init_claudemd as _init_claudemd_impl,
 )
 from tools.claudemd.parser import extract_prefixed_lines as _extract_prefixed_lines
@@ -28,15 +37,21 @@ from tools.claudemd.rules_editor import (
     AmbiguousMatchError,
     DisagreeingResolutionError,
     MarkersNotFoundError,
+)
+from tools.claudemd.rules_editor import (
     list_rules as _list_rules_impl,
+)
+from tools.claudemd.rules_editor import (
     update_rule as _update_rule_impl,
 )
 from tools.claudemd.rules_lint import (
     lint_book_rules as _lint_book_rules_impl,
+)
+from tools.claudemd.rules_lint import (
     lint_rule_text as _lint_rule_text_impl,
 )
 from tools.db.character_snapshots import upsert_snapshot
-from tools.db.connection import BookNotLinkedToSeriesError, get_db_slug_for_book, get_book_num, open_canon_db
+from tools.db.connection import BookNotLinkedToSeriesError, get_book_num, get_db_slug_for_book, open_canon_db
 from tools.shared.paths import (
     catch_slug_value_error,
     resolve_person_path,

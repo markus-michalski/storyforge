@@ -64,7 +64,6 @@ import ast
 from pathlib import Path
 
 import pytest
-
 from routers.authors import harvest_book_rules, update_author
 from routers.books import count_words, get_book_progress, get_canon_brief
 from routers.canon import add_canon_fact

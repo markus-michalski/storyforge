@@ -10,7 +10,6 @@ from tools.analysis.continuity import (
     extract_character_mentions,
 )
 
-
 # ---------------------------------------------------------------------------
 # extract_character_mentions — pure function
 # ---------------------------------------------------------------------------

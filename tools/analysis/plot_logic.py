@@ -35,7 +35,6 @@ from tools.state.parsers import parse_book_readme
 from tools.state.promises import collect_book_promises
 from tools.state.review_brief import _parse_canon_log_facts
 
-
 Scope = Literal["chapter", "manuscript"]
 
 # Severity levels — aligned with the rest of the gate contract.

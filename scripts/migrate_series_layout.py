@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Migrate blood-and-binary to the new series directory layout (Issue #279).
 
 What this script does:

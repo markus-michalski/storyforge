@@ -12,7 +12,6 @@ from pathlib import Path
 
 from tools.claudemd.migrate_to_backticks import _migrate_text, main
 
-
 SAMPLE_CLAUDEMD = """# Sample Book
 
 ## Rules
@@ -150,6 +149,7 @@ class TestMigrateSubprocess:
             capture_output=True,
             text=True,
             timeout=15,
+            check=False,
         )
         assert result.returncode == 0, result.stderr
         assert "Avoid `clocked`" in result.stdout

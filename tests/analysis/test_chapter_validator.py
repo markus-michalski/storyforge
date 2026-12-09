@@ -15,9 +15,9 @@ import pytest
 
 from tools.analysis.chapter_validator import (
     DEFAULT_MODE,
-    Finding,
     SEVERITY_BLOCK,
     SEVERITY_WARN,
+    Finding,
     ValidationResult,
     resolve_mode,
     validate_chapter,
@@ -55,16 +55,7 @@ def _write_draft(book: Path, text: str, chapter_slug: str = "01-opening") -> Pat
 class TestValidationResultEnvelope:
     def test_clean_chapter_returns_pass_gate(self, tmp_path: Path) -> None:
         book = _write_book(tmp_path)
-        prose = " ".join(
-            [
-                "The hero walked through a quiet field with no fanfare at all.",
-                "Birds fell silent above the broken road as he passed by.",
-                "Every step landed with deliberate weight on dry earth.",
-                "He thought about the choice ahead in plain words.",
-                "Morning would come no matter what he chose.",
-                "The wind shifted; rain seemed possible by afternoon.",
-            ]
-        )
+        prose = "The hero walked through a quiet field with no fanfare at all. Birds fell silent above the broken road as he passed by. Every step landed with deliberate weight on dry earth. He thought about the choice ahead in plain words. Morning would come no matter what he chose. The wind shifted; rain seemed possible by afternoon."
         draft = _write_draft(book, prose)
 
         result = validate_chapter_path(str(draft))

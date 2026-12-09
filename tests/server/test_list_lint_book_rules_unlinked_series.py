@@ -14,8 +14,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.claudemd import init_book_claudemd, lint_book_rules, list_book_rules
 
 

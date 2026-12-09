@@ -52,7 +52,7 @@ _FILE_THEN_SECTION = r'\bCLAUDE\.md`?\W{0,4}"(?:' + "|".join(SPEC_SECTIONS) + r'
 _OWN_FILE = r"\b(?:storyforge|plugin)(?:'s)?\s+(?:own\s+|root\s+)?`?CLAUDE\.md"
 
 ROOT_POINTER = re.compile(
-    "|".join((_RULE_THEN_FILE, _FILE_THEN_RULE, _FILE_THEN_SECTION, _OWN_FILE)),
+    f"{_RULE_THEN_FILE}|{_FILE_THEN_RULE}|{_FILE_THEN_SECTION}|{_OWN_FILE}",
     re.IGNORECASE | re.DOTALL,
 )
 # A CLAUDE.md that belongs to a book or to the user is a different file.
@@ -153,7 +153,7 @@ def test_root_claude_md_is_gitignored() -> None:
 def test_plugin_spec_exists_with_core_sections() -> None:
     text = PLUGIN_SPEC.read_text(encoding="utf-8")
     for section in SPEC_SECTIONS:
-        assert re.search(rf"^#+ {re.escape(section)}$", text, re.M), f"plugin-spec.md is missing {section!r}"
+        assert re.search(rf"^#+ {re.escape(section)}$", text, re.MULTILINE), f"plugin-spec.md is missing {section!r}"
 
 
 def test_no_shipped_text_points_at_root_claude_md() -> None:
@@ -169,14 +169,14 @@ def test_no_shipped_text_points_at_root_claude_md() -> None:
 
 def test_every_user_invocable_skill_is_routed() -> None:
     spec = PLUGIN_SPEC.read_text(encoding="utf-8")
-    section = re.search(r"^## Skill Routing$(.*?)(?=^## )", spec, re.M | re.S)
+    section = re.search(r"^## Skill Routing$(.*?)(?=^## )", spec, re.MULTILINE | re.DOTALL)
     assert section, "plugin-spec.md has no '## Skill Routing' section"
     routing = section.group(1)
     unrouted = []
     for skill in sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md")):
         parts = skill.read_text(encoding="utf-8").split("---", 2)
         frontmatter = parts[1] if len(parts) == 3 else ""
-        if not re.search(r"^user-invocable:\s*true", frontmatter, re.M):
+        if not re.search(r"^user-invocable:\s*true", frontmatter, re.MULTILINE):
             continue
         name = skill.parent.name
         if name in UNROUTED_SKILLS:

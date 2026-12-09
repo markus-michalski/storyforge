@@ -38,8 +38,9 @@ legacy keys and add ``gate`` as a top-level field — see ``wrap_legacy``.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Literal, Mapping
+from typing import Any, Literal
 
 GateStatus = Literal["PASS", "WARN", "FAIL"]
 
@@ -67,7 +68,7 @@ class Finding:
         return out
 
     @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> "Finding":
+    def from_dict(cls, data: Mapping[str, Any]) -> Finding:
         severity = _coerce_status(data.get("severity"), default="WARN")
         return cls(
             code=str(data.get("code", "")),
@@ -95,7 +96,7 @@ class GateResult:
         cls,
         reasons: Iterable[str] | None = None,
         metadata: Mapping[str, Any] | None = None,
-    ) -> "GateResult":
+    ) -> GateResult:
         return cls(
             status="PASS",
             reasons=list(reasons or []),
@@ -108,7 +109,7 @@ class GateResult:
         reasons: Iterable[str] | None = None,
         findings: Iterable[Finding] | None = None,
         metadata: Mapping[str, Any] | None = None,
-    ) -> "GateResult":
+    ) -> GateResult:
         return cls(
             status="WARN",
             reasons=list(reasons or []),
@@ -122,7 +123,7 @@ class GateResult:
         reasons: Iterable[str] | None = None,
         findings: Iterable[Finding] | None = None,
         metadata: Mapping[str, Any] | None = None,
-    ) -> "GateResult":
+    ) -> GateResult:
         return cls(
             status="FAIL",
             reasons=list(reasons or []),
@@ -160,7 +161,7 @@ class GateResult:
         return out
 
     @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> "GateResult":
+    def from_dict(cls, data: Mapping[str, Any]) -> GateResult:
         status = _coerce_status(data.get("status"), default="PASS")
         findings_raw = data.get("findings") or []
         findings = [Finding.from_dict(f) for f in findings_raw]
@@ -188,8 +189,7 @@ def aggregate_status(statuses: Iterable[str]) -> GateStatus:
         rank = _STATUS_RANK.get(str(raw).upper())
         if rank is None:
             continue
-        if rank > worst:
-            worst = rank
+        worst = max(worst, rank)
     return _RANK_TO_STATUS[worst]
 
 

@@ -19,7 +19,6 @@ from tools.analysis.tactical_checker import (
     verify_tactical_setup,
 )
 
-
 # ---------------------------------------------------------------------------
 # is_tactical_scene — combat/travel keyword detector
 # ---------------------------------------------------------------------------

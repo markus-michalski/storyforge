@@ -109,7 +109,7 @@ class TestClassifyRule:
             "Avoid `the kind of X that Y` constructions — author tic.",
             patterns=[{"label": "the kind of X that Y", "pattern": "the kind of X that Y", "is_regex": False}],
         )
-        kind, target = classify_rule(rule, world_terms=set())
+        kind, _target = classify_rule(rule, world_terms=set())
         # 5-word literal → not a single banned phrase → style_principle
         assert kind == "style_principle"
 
@@ -149,7 +149,7 @@ class TestClassifyFinding:
         f.source_rule = "Avoid `math` — Theo's tic."
         # Book rules already classified via classify_rule — finding-side keeps banned_phrase
         # since the source rule's literal phrase is what landed in the manuscript.
-        kind, target = classify_finding(f)
+        kind, _target = classify_finding(f)
         assert kind == "banned_phrase"
 
 

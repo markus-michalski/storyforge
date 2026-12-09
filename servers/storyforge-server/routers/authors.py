@@ -6,7 +6,6 @@ so it lives next to the rest of the author state surface.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import os
@@ -20,10 +19,13 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from mcp.types import ToolAnnotations
 
 from tools.author.discovery_lint import lint_author_discovery
 from tools.author.pdf_extractor import (
     extract_text_from_file as _extract_text_impl,
+)
+from tools.author.pdf_extractor import (
     get_text_stats,
 )
 from tools.author.rule_harvester import harvest
@@ -43,7 +45,6 @@ from tools.db.author_discoveries import (
 )
 from tools.db.connection import BookNotLinkedToSeriesError, open_authors_db
 from tools.db.review_feedback import remove_author_feedback
-from tools.shared.person_names import person_name_hit
 from tools.shared.paths import (
     catch_slug_value_error,
     find_projects,
@@ -51,6 +52,7 @@ from tools.shared.paths import (
     resolve_project_path,
     slugify,
 )
+from tools.shared.person_names import person_name_hit
 from tools.state.parsers import parse_author_profile, parse_book_readme, parse_frontmatter
 
 from . import _app

@@ -26,20 +26,21 @@ from pathlib import Path
 from typing import Any
 
 from tools.analysis.tactical_checker import (
+    analyze_tactical_setup,
     is_tactical_scene,
     load_tactical_profiles,
-    analyze_tactical_setup,
 )
+from tools.db.brief_helpers import load_callbacks_for_brief, load_rules_for_brief
 from tools.shared.paths import _validate_slug, resolve_people_dir, slugify
 from tools.state.chapter_timeline_parser import get_recent_chapter_timelines
 from tools.state.loaders.banlist import collect_banned_phrases
+from tools.state.loaders.canon_brief import build_canon_brief
 from tools.state.loaders.chapter_meta import (
     load_book_category,
-    load_series_link,
     load_chapter_meta,
+    load_series_link,
     serialize_chapter_meta,
 )
-from tools.db.brief_helpers import load_callbacks_for_brief, load_rules_for_brief
 from tools.state.loaders.claudemd_sections import litmus_questions
 from tools.state.loaders.people import (
     character_payload,
@@ -47,18 +48,18 @@ from tools.state.loaders.people import (
     person_payload,
     scan_for_named_characters,
 )
-from tools.state.loaders.canon_brief import build_canon_brief
 from tools.state.loaders.pov_inventory import extract_pov_inventory
 from tools.state.loaders.pov_state import extract_pov_state
-from tools.state.loaders.series import build_series_evolution_for_character
 from tools.state.loaders.recent_chapters import (
     collect_recent_chapters,
     count_similes,
     last_paragraph,
+)
+from tools.state.loaders.recent_chapters import (
     prev_chapter_draft as _prev_chapter_draft_text,
 )
+from tools.state.loaders.series import build_series_evolution_for_character
 from tools.timeline_anchor import get_story_anchor
-
 
 # Issue #170 + follow-up: char-budget for pov_relevant_facts in the inline
 # canon_brief. Books with narrative-style canon logs (~200 chars/bullet)
@@ -128,7 +129,7 @@ class _Recorder:
     def run(self, component: str, fn, default):
         try:
             return fn()
-        except Exception as exc:  # pylint: disable=broad-except
+        except Exception as exc:  # noqa: BLE001  # pylint: disable=broad-except
             self.errors.append(
                 {
                     "component": component,

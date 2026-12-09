@@ -10,9 +10,9 @@ from __future__ import annotations
 import json
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.cover import get_post_processing_config
+
 from tools.shared.config import _default_config
 
 
@@ -30,7 +30,7 @@ class TestGetPostProcessingConfig:
         assert result == {"tool": "photoshop"}
 
     def test_missing_section_falls_back_to_canva(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setattr(_app, "load_config", lambda: {})
+        monkeypatch.setattr(_app, "load_config", dict)
         result = json.loads(get_post_processing_config())
         assert result == {"tool": "canva"}
 

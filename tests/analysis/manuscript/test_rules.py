@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from pathlib import Path
 
 import pytest
-from pathlib import Path
 
 from tools.analysis.manuscript.rules import (
     _extract_patterns_from_rule,
@@ -235,8 +235,8 @@ class TestScanBookRules:
             patch_db_dir,
             "demo",
             [
-                'Limit the `specific kind of X that Y` construction — max 2-3 per '
-                "chapter, and only when the comparison does real voice/character work."
+                ('Limit the `specific kind of X that Y` construction — max 2-3 per '
+                "chapter, and only when the comparison does real voice/character work.")
             ],
         )
         findings = _scan_book_rules(book)

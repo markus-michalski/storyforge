@@ -14,8 +14,7 @@ import sqlite3
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.authors import write_author_discovery
 from routers.feedback import (
     discard_feedback,
@@ -25,6 +24,7 @@ from routers.feedback import (
     mark_feedback_harvested,
     set_feedback_classification,
 )
+
 from tools.db.connection import get_authors_db_path
 
 SECRETS = [

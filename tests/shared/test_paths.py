@@ -3,23 +3,24 @@
 import json
 import logging
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
 from tools.shared.paths import (
     SlugValidationError,
     catch_slug_value_error,
-    slugify,
-    resolve_project_path,
+    find_chapters,
+    find_projects,
+    find_series,
+    resolve_author_path,
     resolve_chapter_path,
     resolve_character_path,
-    resolve_author_path,
-    resolve_series_path,
     resolve_person_path,
+    resolve_project_path,
+    resolve_series_path,
     resolve_world_dir,
-    find_projects,
-    find_chapters,
-    find_series,
+    slugify,
 )
 
 
@@ -122,8 +123,8 @@ class TestSlugValidation:
     null bytes, or that start with '.'. These would let an attacker escape
     content_root or authors_root via the MCP boundary."""
 
-    CONFIG_CONTENT = {"paths": {"content_root": "/home/user/books"}}
-    CONFIG_AUTHORS = {"paths": {"authors_root": "/home/user/.storyforge/authors"}}
+    CONFIG_CONTENT: ClassVar[dict[str, dict[str, str]]] = {"paths": {"content_root": "/home/user/books"}}
+    CONFIG_AUTHORS: ClassVar[dict[str, dict[str, str]]] = {"paths": {"authors_root": "/home/user/.storyforge/authors"}}
 
     @pytest.mark.parametrize(
         "evil_slug",
@@ -432,9 +433,8 @@ class TestCatchSlugValueError:
         as any future non-MCP caller would). Logging now happens inside
         _validate_slug() itself, so it fires regardless of what — if
         anything — wraps the caller."""
-        with caplog.at_level(logging.WARNING, logger="tools.shared.paths"):
-            with pytest.raises(SlugValidationError):
-                resolve_project_path({"paths": {"content_root": "/tmp/does-not-matter"}}, "../escape")
+        with caplog.at_level(logging.WARNING, logger="tools.shared.paths"), pytest.raises(SlugValidationError):
+            resolve_project_path({"paths": {"content_root": "/tmp/does-not-matter"}}, "../escape")
 
         warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
         assert warnings, "expected a WARNING-level log record even with no decorator involved"
@@ -464,9 +464,8 @@ class TestCatchSlugValueError:
         (repr) escapes the newline instead of emitting it literally — the
         whole rejected value stays on one physical log line."""
         evil = "../\nFORGED LOG LINE"
-        with caplog.at_level(logging.WARNING, logger="tools.shared.paths"):
-            with pytest.raises(SlugValidationError):
-                resolve_project_path({"paths": {"content_root": "/tmp/does-not-matter"}}, evil)
+        with caplog.at_level(logging.WARNING, logger="tools.shared.paths"), pytest.raises(SlugValidationError):
+            resolve_project_path({"paths": {"content_root": "/tmp/does-not-matter"}}, evil)
 
         warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
         assert len(warnings) == 1

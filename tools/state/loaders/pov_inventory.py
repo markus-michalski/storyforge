@@ -42,7 +42,6 @@ from tools.db.connection import get_book_num, get_canon_db_path, get_db_slug_for
 from tools.shared.paths import slugify
 from tools.state.parsers import _chapter_rank, parse_chapter_readme, parse_frontmatter
 
-
 # Inventory beat — matches lines like:
 #   "tactical inventory: compass, silver knife, no-signal phone."
 #   "inventory: compass, knife"
@@ -205,7 +204,7 @@ def _from_snapshot_db(
             )
         finally:
             conn.close()
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return [], None
 
     if not row:
@@ -321,7 +320,7 @@ def _is_review_or_later(chapter_dir: Path) -> bool:
         return False
     try:
         meta = parse_chapter_readme(readme)
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return False
     return _chapter_rank(str(meta.get("status", "Outline"))) >= _REVIEW_RANK_THRESHOLD
 

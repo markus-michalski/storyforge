@@ -89,7 +89,7 @@ def load_patterns(
     def _safe(fn, *args, **kwargs) -> list[BannedPattern]:
         try:
             return list(fn(*args, **kwargs))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-except
             return []
 
     shapes = _safe(load_global_shape_bans, plugin_root, language)
@@ -103,7 +103,7 @@ def load_patterns(
             from tools.banlist_loader import load_tone_banned_patterns
 
             author.extend(load_tone_banned_patterns(book_root)[0])
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
     return shapes, tells, author
 

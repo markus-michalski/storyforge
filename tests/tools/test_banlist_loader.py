@@ -7,16 +7,16 @@ author-slug-from-book) and the BannedPattern dataclass.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import pytest
-from pathlib import Path
 
 from tools.banlist_loader import (
     SEVERITY_BLOCK,
     SEVERITY_WARN,
     _extract_dont_patterns,
-    _extract_phrases_from_bold_title,
     _extract_patterns_from_tic_body,
+    _extract_phrases_from_bold_title,
     author_slug_from_book,
     book_language,
     compile_backtick_pattern,

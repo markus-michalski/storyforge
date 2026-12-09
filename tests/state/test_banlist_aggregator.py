@@ -8,8 +8,9 @@ brief and the manuscript-checker.
 
 from __future__ import annotations
 
-import pytest
 from pathlib import Path
+
+import pytest
 
 from tools.state.loaders.banlist import collect_banned_phrases
 
@@ -217,7 +218,7 @@ class TestWritingDiscoveriesSource:
 # ---------------------------------------------------------------------------
 
 
-def _seed_book_rules(db_dir: "Path", book_slug: str, rules: list[str]) -> None:
+def _seed_book_rules(db_dir: Path, book_slug: str, rules: list[str]) -> None:
     """Insert book rules into the SQLite DB used by _read_book_rules."""
     import sqlite3
     db_dir.mkdir(parents=True, exist_ok=True)

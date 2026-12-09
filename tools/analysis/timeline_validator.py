@@ -23,10 +23,11 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from tools.timeline_anchor import (
     ChapterAnchor,
@@ -37,7 +38,6 @@ from tools.timeline_anchor import (
     shift_days,
     shift_hours,
 )
-
 
 # ---------------------------------------------------------------------------
 # Data structures
@@ -256,10 +256,8 @@ def _parse_story_day(value: str) -> int | None:
 def _split_table_row(line: str) -> list[str]:
     """Split a markdown table row into trimmed cell values."""
     stripped = line.strip()
-    if stripped.startswith("|"):
-        stripped = stripped[1:]
-    if stripped.endswith("|"):
-        stripped = stripped[:-1]
+    stripped = stripped.removeprefix("|")
+    stripped = stripped.removesuffix("|")
     return [cell.strip() for cell in stripped.split("|")]
 
 

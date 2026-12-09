@@ -14,9 +14,9 @@ re-export fails here immediately, by name, without editing this file.
 
 from __future__ import annotations
 
+import server as server_mod
 from mcp.server.mcpserver import MCPServer
 
-import server as server_mod
 from tests.smoke._helpers import registered_tools
 
 

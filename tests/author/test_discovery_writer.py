@@ -14,7 +14,6 @@ from pathlib import Path
 
 from tools.author.discovery_writer import remove_book_rule_after_promotion
 
-
 _BOOK_CLAUDEMD = """\
 # Firelight — CLAUDE.md
 

@@ -14,9 +14,9 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.series import bootstrap_character_for_new_book
+
 from tools.state.loaders.series import parse_updates_log
 from tools.state.parsers import parse_frontmatter
 

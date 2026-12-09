@@ -10,12 +10,13 @@ cover-typography-mockup uses to add title/author text on top of that image.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import sqlite3
 from pathlib import Path
 from typing import Any
+
+from mcp.types import ToolAnnotations
 
 import tools.db.connection as _db_conn
 from tools.db.cover_images import get_final_cover_image, list_cover_images, upsert_cover_image

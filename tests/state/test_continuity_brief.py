@@ -14,6 +14,7 @@ from tools.state.continuity_brief import (
     _get_all_chapter_timelines,
     build_continuity_brief,
 )
+
 TRAVEL_MATRIX_SAMPLE = """\
 ## Travel Matrix
 
@@ -324,10 +325,11 @@ def test_build_continuity_brief_uses_quarter_of_review_brief_budget(tmp_path, mo
     review_brief's FULL budget but not under a QUARTER of it, so it only
     passes if build_continuity_brief actually applies the quartered budget."""
     import json
+
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     db_dir = tmp_path / "db"
     db_dir.mkdir()
@@ -373,9 +375,9 @@ def test_build_continuity_brief_ranks_current_book_above_prior_book_when_truncat
     removing that wiring (passing current_book_num=None) leaves the rest of
     the suite green, since none of the other tests use a multi-book series."""
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     # 800, not 400: continuity_brief's divisor is now 4 (Issue #504 review
     # finding F2), not 2, so 800 // 4 = 200 per group — same effective
@@ -419,9 +421,9 @@ def test_build_continuity_brief_truncation_keeps_earliest_chapters_first(tmp_pat
     accidentally contradict. build_continuity_brief must pass oldest_first=True
     so early chapters survive instead."""
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     # 800, not 400: continuity_brief's divisor is now 4 (Issue #504 review
     # finding F2), not 2, so 800 // 4 = 200 per group — same effective
@@ -458,9 +460,9 @@ def test_build_continuity_brief_truncates_when_over_budget(tmp_path, monkeypatch
     brief. No domain filtering (e.g. dropping domain="timeline") — that
     domain is a documented first-class canon domain, not noise."""
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     monkeypatch.setattr(brief_common_module, "CANON_FACTS_CHAR_BUDGET", 200)
 
@@ -583,6 +585,7 @@ def test_build_continuity_brief_total_wire_size_stays_under_ceiling(tmp_path, mo
     far past its current value) gets caught here even though no individual
     field test would."""
     import json
+
     import tools.db.connection as _db_conn
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
@@ -740,9 +743,9 @@ def test_build_continuity_brief_canon_log_facts_cap_failure_falls_back_to_empty_
     uses the identical recorder.run(..., ([], True, len(raw))) fail-safe
     pattern; verify it too actually engages on a real exception."""
     import tools.db.connection as _db_conn
+    import tools.state.continuity_brief as continuity_brief_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.continuity_brief as continuity_brief_module
 
     def _boom(*args, **kwargs):
         raise RuntimeError("simulated cap_canon_facts failure")

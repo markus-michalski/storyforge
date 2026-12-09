@@ -22,9 +22,9 @@ from typing import Any
 
 from tools.analysis.manuscript.rules import _extract_patterns_from_rule
 from tools.claudemd.manager import _open_book_db
-from tools.db.book_rules import delete_rule, list_rules as _db_list_rules, update_rule_text
+from tools.db.book_rules import delete_rule, update_rule_text
+from tools.db.book_rules import list_rules as _db_list_rules
 from tools.shared.paths import resolve_project_path
-
 
 # ---------------------------------------------------------------------------
 # Errors  (kept for backward compat — MarkersNotFoundError no longer raised)
@@ -378,9 +378,8 @@ def _resolve_target_index(
     by_index = None
     by_match = None
 
-    if rule_index is not None:
-        if 0 <= rule_index < len(rules):
-            by_index = rule_index
+    if rule_index is not None and 0 <= rule_index < len(rules):
+        by_index = rule_index
 
     if rule_match is not None:
         match_indices = _match_indices(rules, rule_match)

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-import scripts.migrate_phase3 as migrate_phase3
+from scripts import migrate_phase3
 
 # DB_DIR isolation comes from tests/conftest.py's autouse _isolate_db_dir
 # fixture — no local fixture needed here.

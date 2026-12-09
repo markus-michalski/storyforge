@@ -21,7 +21,6 @@ from tools.state.parsers import (
 )
 from tools.timeline_anchor import TimePoint, parse_chapter_timeline
 
-
 # ---------------------------------------------------------------------------
 # Scene parser
 # ---------------------------------------------------------------------------
