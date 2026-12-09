@@ -101,7 +101,7 @@ Chapter 7 is two days earlier in story-time. The thought cannot exist yet.
 
 **The fix:** Either move the reaction to a chapter after the event, or remove it, or insert an earlier source for the foreknowledge (a dream, a guess, an earlier rumor).
 
-**Detection mechanic:** The detector parses every chapter's `## Chapter Timeline` story-day anchor (already standardized — see Rule #16 of book CLAUDE.md). For every reference in prose to a named event in the canon log, it compares the chapter's story-day to the event's `established_in` story-day. If chapter precedes event, finding raises as **high severity / FAIL**.
+**Detection mechanic:** The detector parses every chapter's `## Chapter Timeline` story-day anchor (already standardized — see Important Rule 16 in `reference/plugin-spec.md`). For every reference in prose to a named event in the canon log, it compares the chapter's story-day to the event's `established_in` story-day. If chapter precedes event, finding raises as **high severity / FAIL**.
 
 This is the most reliably detectable category. The detector should be aggressive here.
 
@@ -140,7 +140,7 @@ For each chapter, the canonical story-day on which it occurs. Drives causality_i
 
 | Source | What it provides |
 |---|---|
-| `chapters/{NN-slug}/README.md` `## Chapter Timeline` section | Story-day anchor (Rule #16) |
+| `chapters/{NN-slug}/README.md` `## Chapter Timeline` section | Story-day anchor (Important Rule 16) |
 | `plot/timeline.md` events | Reference points for foreshadowed-vs-not-yet-occurred checks |
 
 ### Promise Index

@@ -1,4 +1,6 @@
-# StoryForge — AI Book Writing Plugin
+# StoryForge — Plugin Specification
+
+Canonical definition of how StoryForge behaves: skill routing, workflows, project structure, status progressions and the rules every skill follows. Skills, tests and the `book_categories/` docs refer to this file.
 
 ## Overview
 
@@ -13,7 +15,7 @@ Books carry a `book_category` field (`fiction` | `memoir`) that gates category-s
 - Authors: `~/.storyforge/authors/{slug}/`
 - Venv: `~/.storyforge/venv/`
 - Content: `~/projekte/book-projects/` (configurable)
-- `{plugin_root}` = directory containing this CLAUDE.md
+- `{plugin_root}` = the plugin's root directory (the one containing `.claude-plugin/plugin.json`)
 
 ## MCP Server
 
@@ -41,7 +43,7 @@ Resolve the path from a skill via MCP `get_book_category_dir(category)`.
 
 `book_category` is **orthogonal** to `book_type` (length class: `short-story | novelette | novella | novel | epic`). A "memoir novella" is valid; the two fields don't constrain each other.
 
-Phase 1 (#54–#56, #67) adds the field plus knowledge scaffold. Skill branching by category lands in Phase 2+ (epic #97). Until those phases ship, all skills behave the same regardless of `book_category`.
+Skills branch on `book_category` (epic #97, complete): category-specific skills come as fiction/memoir pairs that refuse the other category and route to their twin, and shared skills switch to a memoir mode on the field. See Important Rule 20, "Memoir Workflows" and the load lists under "Craft Knowledge Base".
 
 ## Skill Routing
 
@@ -303,7 +305,7 @@ Books can combine 1-3 genres.
 
 Each doc in `reference/craft/` carries a `book_categories: [...]` frontmatter (Issue #56) that declares whether it applies to `[fiction]`, `[fiction, memoir]`, or other future categories. Most apply to both; the five fiction-only docs (`character-creation`, `character-arcs`, `plot-craft`, `world-building`, `theme-development`) are tagged `[fiction]` because memoir handles those concerns differently (see `book_categories/memoir/craft/real-people-ethics.md` and, for theme specifically, `book_categories/memoir/craft/memoir-theme-development.md` — Issue #371).
 
-Skills MUST load relevant craft references before generating creative content. Until Phase 2+ wires automatic filtering by `book_category`, skills should also manually skip docs whose frontmatter excludes the current category.
+Skills MUST load relevant craft references before generating creative content. Each skill names its loads per category (list below); nothing filters by frontmatter automatically, so a skill must not load a doc whose `book_categories` frontmatter excludes the current book's category.
 
 - `book-conceptualizer` → fiction loads: theme-development, story-structure, plot-craft, conflict-types. Memoir loads (via `book_categories/memoir/craft/`): memoir-theme-development, memoir-structure-types, emotional-truth, scene-vs-summary, real-people-ethics, memoir-anti-ai-patterns. Memoir replaces Phase 3 (Conflict) with Phase 3 (Scope).
 - `chapter-writer` → both modes load: chapter-construction, dialog-craft, show-dont-tell, pacing-guide, anti-ai-patterns, prose-style, simile-discipline. Fiction adds: genre craft, `world/setting.md` (Travel Matrix), `canon_brief` from DB (Issue #297 — replaces direct `plot/canon-log.md` read). Memoir uses same DB-backed `canon_brief` (replaces direct `plot/people-log.md` read); adds: `book_categories/memoir/craft/scene-vs-summary.md`, `emotional-truth.md`, `memoir-anti-ai-patterns.md`, `real-people-ethics.md`, `plot/structure.md` (structure_type). Both modes enforce consent gate via `consent_status_warnings` — refused-tier warnings halt drafting (#57).
@@ -333,7 +335,7 @@ Skills MUST load relevant craft references before generating creative content. U
 5. ALWAYS generate prose in the author's voice — check anti-ai-patterns.md before writing. Generic vocabulary, smooth-but-flat rhythm, and AI-tells destroy authenticity.
 6. ALL prose must be written in the author's voice (tone, vocabulary, rhythm)
 7. Writing language is ENGLISH by default (configurable per book)
-8. Code comments in English, user-facing output follows CLAUDE.md global settings
+8. Code comments in English, user-facing output follows the user's global CLAUDE.md (language preference)
 9. ALWAYS load `plot/timeline.md` before writing any chapter — temporal consistency is mandatory
 10. ALWAYS load `world/setting.md` (Travel Matrix) before any scene involving travel or location
 11. ALWAYS update `plot/timeline.md` after writing a chapter — one row per story-day
@@ -369,10 +371,3 @@ The following MCP tools are registered but have no skill wiring. They are availa
 | `read_raw_draft` | Return one chapter's raw-draft copy, or `{status: "no_raw_draft"}` | Research tool for measuring what the writer actually produced vs. what later passes changed. Args: `book_slug`, `chapter_slug` |
 
 **Removed (Issue #236):** `get_chapter`, `get_character`, `get_series`, `update_book_claudemd_facts` — use `get_book_full()` for chapter/character data; series-planner reads series files directly; edit the book's CLAUDE.md directly to update Book Facts (pov, tense, genre, writing_mode). No stubs kept.
-
-## Code Style
-
-- Python: English comments, type hints, PEP 8
-- Markdown: English for reference docs
-- YAML frontmatter: always present in project/chapter/character files
-- Skill size: skills over 25 k chars or 400 LOC require a split-or-trim plan — see [Skill-bloat budget](CONTRIBUTING.md#skill-bloat-budget) in CONTRIBUTING.md

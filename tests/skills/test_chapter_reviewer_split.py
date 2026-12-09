@@ -8,7 +8,7 @@ Asserts that:
   dialog-reconstruction honesty) do not leak into the fiction skill.
 - Fiction-only terms (Travel Matrix, canon-log, world-rule consistency) do not
   leak into the memoir skill.
-- The plugin-root CLAUDE.md routing table mentions both skills.
+- The routing table in reference/plugin-spec.md mentions both skills.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import pytest
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
 SKILL_FICTION = PLUGIN_ROOT / "skills" / "chapter-reviewer" / "SKILL.md"
 SKILL_MEMOIR = PLUGIN_ROOT / "skills" / "chapter-reviewer-memoir" / "SKILL.md"
-CLAUDEMD = PLUGIN_ROOT / "CLAUDE.md"
+PLUGIN_SPEC = PLUGIN_ROOT / "reference" / "plugin-spec.md"
 
 # Terms that belong only in the memoir skill
 MEMOIR_ONLY_TERMS = (
@@ -144,13 +144,13 @@ class TestCatalogIsolation:
 
 
 class TestRoutingTable:
-    def test_claudemd_mentions_both_skills(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+    def test_plugin_spec_mentions_both_skills(self) -> None:
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         assert "/storyforge:chapter-reviewer" in text
         assert "/storyforge:chapter-reviewer-memoir" in text
 
     def test_routing_table_distinguishes_fiction_vs_memoir(self) -> None:
-        text = CLAUDEMD.read_text(encoding="utf-8")
+        text = PLUGIN_SPEC.read_text(encoding="utf-8")
         fiction_row = re.search(
             r"^\|[^|]*fiction[^|]*\|\s*`?/storyforge:chapter-reviewer`?\s*\|",
             text,
@@ -161,5 +161,5 @@ class TestRoutingTable:
             text,
             re.MULTILINE | re.IGNORECASE,
         )
-        assert fiction_row, "CLAUDE.md routing table missing fiction chapter-reviewer row"
-        assert memoir_row, "CLAUDE.md routing table missing memoir chapter-reviewer-memoir row"
+        assert fiction_row, "plugin-spec.md routing table missing fiction chapter-reviewer row"
+        assert memoir_row, "plugin-spec.md routing table missing memoir chapter-reviewer-memoir row"

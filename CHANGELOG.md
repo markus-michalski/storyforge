@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Nothing yet
 
+## [3.8.4] - 2026-12-08
+
+### Changed
+- describe how skills branch on book_category today (#700)
+- move the plugin spec out of the root CLAUDE.md (#699)
+
 ## [3.8.3] - 2026-11-27
 
 ### Changed
@@ -898,7 +904,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.6.2]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.2
 [3.6.3]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.3
 [3.6.4]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.4
-[Unreleased]: https://github.com/markus-michalski/storyforge/compare/v3.8.3...HEAD
+[Unreleased]: https://github.com/markus-michalski/storyforge/compare/v3.8.4...HEAD
 [3.6.5]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.5
 [3.6.6]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.6
 [3.6.7]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.7
@@ -907,3 +913,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.8.1]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.1
 [3.8.2]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.2
 [3.8.3]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.3
+[3.8.4]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.4

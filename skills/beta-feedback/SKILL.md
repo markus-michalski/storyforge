@@ -169,7 +169,7 @@ Present each item with a verdict and supporting evidence:
 | **disagree** | Reader misread intent, or the "problem" is deliberate. Explain why with evidence from canon/tone/arc docs. |
 | **positive** | Log it. No action. |
 
-**Critical rule:** Apply the same verify-first discipline as inline author comments (Rule #14 from CLAUDE.md). Beta readers are LESS reliable than the author — they don't know the rules, the foreshadowing strategy, or the tonal arc. **Push back with evidence** when the feedback would damage the book.
+**Critical rule:** Apply the same verify-first discipline as inline author comments (Important Rule 14, `reference/plugin-spec.md`). Beta readers are LESS reliable than the author — they don't know the rules, the foreshadowing strategy, or the tonal arc. **Push back with evidence** when the feedback would damage the book.
 
 For **disagree** verdicts, always provide (max ~100 words of evidence total):
 - The specific passage the reader is reacting to (quote from draft)
@@ -251,7 +251,7 @@ Written at the end of Phase 5, after the user acknowledges the plan (see Phase 5
 | `voice-checker` | If rewritten chapters need AI-tell verification |
 
 ## Rules
-- Apply Rule #14 rigorously: beta readers are LESS reliable than the author. Verify every claim before accepting.
+- Apply Important Rule 14 (`reference/plugin-spec.md`) rigorously: beta readers are LESS reliable than the author. Verify every claim before accepting.
 - Always present the triage and wait for user approval before executing any revision. Auto-execution is forbidden.
 - Quote specific passages from the draft when providing evidence for verdicts.
 - Quote specific entries from canon-log, arcs, tone, or callbacks when disagreeing with feedback.

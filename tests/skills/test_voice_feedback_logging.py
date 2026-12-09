@@ -12,7 +12,7 @@ from tools.db.review_feedback import VALID_SOURCES
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
 SKILLS = PLUGIN_ROOT / "skills"
 SHARED = PLUGIN_ROOT / "reference" / "craft" / "chapter-writing-shared.md"
-CLAUDE_MD = PLUGIN_ROOT / "CLAUDE.md"
+PLUGIN_SPEC = PLUGIN_ROOT / "reference" / "plugin-spec.md"
 
 # skill -> source_skill value it must log with (None: covered through the shared § it references)
 LOGGING_SKILLS = {
@@ -74,12 +74,12 @@ def test_every_source_skill_value_in_skills_is_valid():
 
 class TestRoutingAndRules:
     def test_routing_table_has_the_voice_harvest_row(self):
-        text = read(CLAUDE_MD)
+        text = read(PLUGIN_SPEC)
         assert "`/storyforge:chapter-voice-harvest`" in text
         assert "| \"Voice harvest\"" in text
 
     def test_pipeline_places_harvest_between_review_and_humanizer(self):
-        text = read(CLAUDE_MD)
+        text = read(PLUGIN_SPEC)
         line = next(line for line in text.splitlines() if line.startswith("4. Chapter Writing"))
         assert line.index("Chapter Review") < line.index("Chapter Voice Harvest") < line.index(
             "Chapter Humanizer")
@@ -87,13 +87,13 @@ class TestRoutingAndRules:
             "10b. `/storyforge:chapter-humanizer`")
 
     def test_rule_21_requires_logging(self):
-        text = read(CLAUDE_MD)
+        text = read(PLUGIN_SPEC)
         rule = text[text.index("21. **ALWAYS log verified author feedback**"):]
         assert "log_review_feedback" in rule.split("\n\n")[0]
         assert "never blocks" in rule.split("\n\n")[0]
 
     def test_memoir_tag_convention_is_documented(self):
-        text = read(CLAUDE_MD)
+        text = read(PLUGIN_SPEC)
         assert "treat `memoir` as a genre of every memoir book" in text
 
     @pytest.mark.parametrize("path", [
@@ -134,7 +134,7 @@ class TestHookSelfSufficiency:
 
     def test_memoir_branch_says_to_pass_the_texts(self):
         assert "still pass the texts" in read(SHARED)
-        assert "still pass the texts" in read(CLAUDE_MD)
+        assert "still pass the texts" in read(PLUGIN_SPEC)
 
 
 class TestHookScope:
@@ -162,8 +162,8 @@ class TestHookScope:
 
 
 class TestBanlistSections:
-    def test_claude_md_does_not_claim_genre_filtering_for_the_banlist(self):
-        text = read(CLAUDE_MD)
+    def test_plugin_spec_does_not_claim_genre_filtering_for_the_banlist(self):
+        text = read(PLUGIN_SPEC)
         assert "`donts` and `recurring_tics` are not genre-filtered" in text
         assert "never apply to fiction books" not in text
 
@@ -176,7 +176,7 @@ class TestManualEditCapture:
         assert "refresh_draft_baseline(" in section
         assert "fiction only" in section
 
-    def test_claude_md_mentions_the_capture(self):
-        text = read(CLAUDE_MD)
+    def test_plugin_spec_mentions_the_capture(self):
+        text = read(PLUGIN_SPEC)
         assert "get_self_edit_hunks" in text
         assert "above three words" in text
