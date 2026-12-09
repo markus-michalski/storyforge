@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing yet
 
 ### Changed
-- resolve all ruff findings and lift the `ruff<0.17` cap, pinning ruff 0.17.6 (#701)
+- Nothing yet
 
 ### Deprecated
 - Nothing yet
@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Nothing yet
+
+## [3.8.5] - 2026-12-09
+
+### Changed
+- resolve all ruff findings and lift the ruff<0.17 cap (#702)
+- bump the pip-all group across 1 directory with 7 updates (#698)
 
 ## [3.8.4] - 2026-12-08
 
@@ -904,7 +910,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.6.2]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.2
 [3.6.3]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.3
 [3.6.4]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.4
-[Unreleased]: https://github.com/markus-michalski/storyforge/compare/v3.8.4...HEAD
+[Unreleased]: https://github.com/markus-michalski/storyforge/compare/v3.8.5...HEAD
 [3.6.5]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.5
 [3.6.6]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.6
 [3.6.7]: https://github.com/markus-michalski/storyforge/releases/tag/v3.6.7
@@ -914,3 +920,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.8.2]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.2
 [3.8.3]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.3
 [3.8.4]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.4
+[3.8.5]: https://github.com/markus-michalski/storyforge/releases/tag/v3.8.5
