@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PostToolUse hook: validate chapter ``draft.md`` after Write/Edit/MultiEdit.
 
 Thin shim (#119). Parses the hook payload and delegates to
@@ -19,20 +18,23 @@ if str(PLUGIN_ROOT) not in sys.path:
     sys.path.insert(0, str(PLUGIN_ROOT))
 
 
-from tools.analysis.chapter_validator import (  # noqa: E402, F401  (re-exports)
+from tools.analysis.chapter_validator import (  # noqa: F401  (re-exports)
     DEFAULT_CHAPTER_TARGET_WORDS,
     DEFAULT_MODE,
-    Finding,
     SEVERITY_BLOCK,
     SEVERITY_WARN,
     VALID_MODES,
+    Finding,
     _chapter_target_words,
     _extract_chapter_limit,
     _scaled_scene_limit,
-    resolve_mode as _resolve_mode,
+    resolve_mode,
     validate_chapter,
     validate_chapter_path,
 )
+
+# ``resolve_mode`` is re-exported under a private name for the test suite.
+_resolve_mode = resolve_mode
 
 WATCHED_TOOLS = frozenset({"Write", "Edit", "MultiEdit"})
 

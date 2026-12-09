@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Migrate vocabulary.md banned-word entries → author_discoveries SQLite table.
 
 Issue #293 — vocabulary.md Cluster C consolidation. Parses all
@@ -22,9 +21,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from tools.author.vocabulary_migrator import migrate_author  # noqa: E402
-from tools.author.vocabulary_parser import parse_vocabulary_banned_words  # noqa: E402
-from tools.shared.config import load_config  # noqa: E402
+from tools.author.vocabulary_migrator import migrate_author
+from tools.author.vocabulary_parser import parse_vocabulary_banned_words
+from tools.shared.config import load_config
 
 DRY_RUN = "--execute" not in sys.argv
 

@@ -44,8 +44,8 @@ if str(PLUGIN_ROOT) not in sys.path:
     sys.path.insert(0, str(PLUGIN_ROOT))
 
 
-from tools.shared.gate_result import Finding as GateFinding, GateResult
-
+from tools.shared.gate_result import Finding as GateFinding
+from tools.shared.gate_result import GateResult
 
 # ---------------------------------------------------------------------------
 # Severity vocabulary
@@ -356,7 +356,7 @@ def _book_banned_patterns(
     """
     try:
         from tools.analysis.manuscript_checker import _read_book_rules
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return []
 
     rules = _read_book_rules(book_root)
@@ -375,7 +375,7 @@ def _book_banned_patterns(
         from tools.banlist_loader import load_tone_banned_patterns
 
         tone_patterns, _unenforced = load_tone_banned_patterns(book_root)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         tone_patterns = []
     for tp in tone_patterns:
         key = tp.pattern.pattern.lower()
@@ -545,7 +545,7 @@ def _scan_global_shapes(text: str, language: str = "en") -> list[Finding]:
         from tools.banlist_loader import load_global_shape_bans
 
         patterns = load_global_shape_bans(PLUGIN_ROOT, language)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return findings
 
     if not patterns:
@@ -581,7 +581,7 @@ def _scan_ai_tells(text: str, language: str = "en") -> list[Finding]:
         from tools.banlist_loader import load_global_ai_tells
 
         patterns = load_global_ai_tells(PLUGIN_ROOT, language)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         patterns = []
 
     if patterns:
@@ -654,7 +654,7 @@ def _scan_time_anchor(text: str, draft_path: Path) -> list[Finding]:
             compute_relative_phrase_mapping,
             get_chapter_anchor,
         )
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return findings
 
     anchor = get_chapter_anchor(chapter_dir)
@@ -705,7 +705,7 @@ def _scan_pov_boundary(
         )
         from tools.shared.paths import slugify
         from tools.state.parsers import parse_chapter_readme
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return findings
 
     chapter_dir = draft_path.parent
@@ -714,7 +714,7 @@ def _scan_pov_boundary(
         return findings
     try:
         meta = parse_chapter_readme(chapter_readme)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return findings
     pov_name = (meta.get("pov_character") or "").strip()
     if not pov_name:
@@ -780,7 +780,7 @@ def _scan_author_banlist(
             load_author_vocab,
             load_author_writing_discoveries,
         )
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return []
 
     slug = author_slug_from_book(book_root)
@@ -791,11 +791,11 @@ def _scan_author_banlist(
     vocab_patterns = load_author_vocab(slug)
     try:
         discovery_patterns = load_author_writing_discoveries(slug)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         discovery_patterns = []
     try:
         dont_patterns = load_author_dont_rules(slug)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         dont_patterns = []
 
     sources: list[tuple[list, str]] = [
@@ -1001,11 +1001,11 @@ def validate_chapter_path(file_path: str) -> ValidationResult:
 __all__ = [
     "DEFAULT_CHAPTER_TARGET_WORDS",
     "DEFAULT_MODE",
-    "Finding",
     "META_NARRATIVE_PATTERNS",
     "SEVERITY_BLOCK",
     "SEVERITY_WARN",
     "VALID_MODES",
+    "Finding",
     "ValidationResult",
     "find_book_root",
     "resolve_mode",

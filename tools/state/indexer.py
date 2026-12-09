@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -118,7 +118,7 @@ def build_state() -> dict[str, Any]:
     state: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "plugin_version": PLUGIN_VERSION,
-        "built_at": datetime.now(timezone.utc).isoformat(),
+        "built_at": datetime.now(UTC).isoformat(),
         "config": config,
         "books": {},
         "authors": {},
@@ -427,7 +427,7 @@ def _scan_ideas_dir(ideas_dir: Path) -> list[dict]:
             continue
         try:
             meta, _ = parse_frontmatter(md_file.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception:  # noqa: BLE001,S112  intentional best-effort catch; failure is non-fatal
             continue
         if not meta:
             continue

@@ -145,7 +145,7 @@ def _read_book_rules(book_path: Path) -> list[str]:
         return [r["text"] for r in rows]
     except BookNotLinkedToSeriesError:
         raise
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
 
 
@@ -258,7 +258,7 @@ def _scan_book_rules(book_path: Path) -> list[Finding]:
         from tools.banlist_loader import load_tone_banned_rule_texts
 
         rules = list(rules) + load_tone_banned_rule_texts(book_path)[0]
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
         pass
     if not rules:
         return []
@@ -342,7 +342,7 @@ def _scan_writing_discoveries(book_path: Path) -> list[Finding]:
 
     try:
         patterns = load_author_writing_discoveries(author_slug)
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
     if not patterns:
         return []
@@ -607,7 +607,7 @@ def _scan_author_vocab(book_path: Path) -> list[Finding]:
 
     try:
         patterns = load_author_vocab(slug)
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
     if not patterns:
         return []
@@ -684,7 +684,7 @@ def _scan_global_shape_bans(
         # resolve the book's declared language so they aren't applied
         # language-blind to a non-English manuscript.
         patterns = load_global_shape_bans(plugin_root, book_language(book_path))
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
     if not patterns:
         return []
@@ -702,15 +702,15 @@ def _scan_global_shape_bans(
         author_patterns: list = []
         try:
             author_patterns.extend(load_author_vocab(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         try:
             author_patterns.extend(load_author_writing_discoveries(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         try:
             author_patterns.extend(load_author_dont_rules(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         for ap in author_patterns:
             for chapter_slug, raw_text in drafts:
@@ -797,7 +797,7 @@ def _scan_global_ai_tells(
         # positives on single-word entries like 'Rich' matching unrelated
         # non-English words).
         patterns = load_global_ai_tells(plugin_root, book_language(book_path))
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         return []
     if not patterns:
         return []
@@ -812,15 +812,15 @@ def _scan_global_ai_tells(
         author_patterns: list = []
         try:
             author_patterns.extend(load_author_vocab(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         try:
             author_patterns.extend(load_author_writing_discoveries(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         try:
             author_patterns.extend(load_author_dont_rules(author_slug))
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001,S110  # pylint: disable=broad-except
             pass
         for ap in author_patterns:
             for chapter_slug, raw_text in drafts:

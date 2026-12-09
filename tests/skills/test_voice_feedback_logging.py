@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
@@ -122,7 +123,7 @@ class TestBanlistSemantics:
 class TestHookSelfSufficiency:
     """Skills that do not load chapter-writing-shared carry the call contract inline."""
 
-    INLINE = ["chapter-humanizer", "chapter-proofreader", "chapter-reviewer", "chapter-reviewer-memoir"]
+    INLINE: ClassVar[list[str]] = ["chapter-humanizer", "chapter-proofreader", "chapter-reviewer", "chapter-reviewer-memoir"]
 
     @pytest.mark.parametrize("skill", INLINE)
     def test_inline_contract(self, skill):

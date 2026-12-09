@@ -11,10 +11,11 @@ read-only progress query.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import sqlite3
+
+from mcp.types import ToolAnnotations
 
 import tools.db.connection as _db_conn
 from tools.db.canon_facts import count_facts_per_chapter

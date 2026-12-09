@@ -123,7 +123,7 @@ def get_claudemd(config: dict[str, Any], book_slug: str) -> str:
         conn, book_num = _open_book_db(config, book_slug)
     except BookNotLinkedToSeriesError:
         raise
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return prose
 
     try:

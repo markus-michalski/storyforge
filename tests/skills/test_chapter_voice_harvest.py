@@ -7,9 +7,9 @@ import re
 from pathlib import Path
 
 import pytest
+import server as server_mod
 import yaml
 
-import server as server_mod
 from tests.smoke._helpers import registered_tool_names
 from tools.analysis.voice_candidates import build_voice_candidates
 

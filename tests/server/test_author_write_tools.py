@@ -11,15 +11,13 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.authors import (
     add_vocabulary_entry,
     delete_discovery,
     write_author_banned_phrase,
     write_author_discovery,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

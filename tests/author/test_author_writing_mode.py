@@ -12,7 +12,6 @@ from pathlib import Path
 
 from tools.state.parsers import parse_author_profile, parse_book_readme
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------

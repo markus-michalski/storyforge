@@ -5,10 +5,11 @@ plugin (``{plugin_root}/genres/`` and ``{plugin_root}/reference/``).
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 from pathlib import Path
+
+from mcp.types import ToolAnnotations
 
 from . import _app
 from ._app import mcp

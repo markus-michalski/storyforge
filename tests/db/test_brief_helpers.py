@@ -6,16 +6,16 @@ from pathlib import Path
 
 import pytest
 
+import tools.db.connection as _db_conn
+from tools.db.book_rules import insert_rule
 from tools.db.brief_helpers import (
     load_callbacks_for_brief,
     load_canon_facts_for_brief,
     load_changed_facts_for_brief,
     load_rules_for_brief,
 )
-from tools.db.book_rules import insert_rule
 from tools.db.canon_facts import insert_fact
 from tools.db.connection import open_canon_db
-import tools.db.connection as _db_conn
 from tools.state.brief_common import cap_canon_facts
 
 

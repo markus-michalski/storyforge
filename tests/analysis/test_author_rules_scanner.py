@@ -277,10 +277,10 @@ class TestReadAuthorRules:
             "ethan-cole",
             "donts",
             [
-                "**Never use word-count meta-commentary** — *Two words.* "
-                "narrator must not count.",
-                "**Never personify rooms** — `\\bthe (room|silence) "
-                "(received|held)\\b`",
+                ("**Never use word-count meta-commentary** — *Two words.* "
+                "narrator must not count."),
+                ("**Never personify rooms** — `\\bthe (room|silence) "
+                "(received|held)\\b`"),
             ],
         )
         rules = _read_author_rules(book)
@@ -380,8 +380,8 @@ class TestScanAuthorRules:
         seed_author_discoveries(
             patch_storyforge_home, "ethan-cole", "donts",
             [
-                "**Never personify rooms** — `\\bthe (room|silence) "
-                "(received|held)\\b`",
+                ("**Never personify rooms** — `\\bthe (room|silence) "
+                "(received|held)\\b`"),
             ],
         )
         findings = _scan_author_rules(book)

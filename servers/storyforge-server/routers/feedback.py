@@ -28,7 +28,6 @@ from tools.db.review_feedback import (
     mark_feedback,
     set_classification,
 )
-
 from tools.shared.config import get_review_handle
 from tools.shared.paths import catch_slug_value_error, resolve_project_path
 from tools.shared.person_names import person_name_hit

@@ -20,7 +20,6 @@ from pathlib import Path
 
 from tools.state.loaders.canon_brief import build_canon_brief
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -525,8 +524,9 @@ def _scaffold_book(
 
 class TestBriefIntegration:
     def test_canon_brief_key_present(self, tmp_path):
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         book = _scaffold_book(tmp_path)
@@ -557,8 +557,9 @@ class TestBriefIntegration:
     def test_inline_canon_brief_size_under_budget(self, tmp_path):
         """Issue #165: brief stays well under the tool-result token limit
         even on long-running books with a dense canon log."""
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
 
@@ -621,8 +622,9 @@ class TestBriefIntegration:
     def test_pov_character_missing_yields_warning(self, tmp_path, _patch_db):
         """Issue #165 side observation: chapter without pov_character should warn
         so the skill knows why pov_relevant_facts is empty."""
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         # Use "02-conflict" (current_num=2, up_to_chapter=1, scope_min=1) so
@@ -703,11 +705,12 @@ class TestPovFactsCharBudget:
     with narrative-style canon logs."""
 
     def test_pov_facts_char_budget_trims_on_long_canon_log(self, tmp_path, _patch_db):
+        from pathlib import Path as _Path
+
         from tools.state.chapter_writing_brief import (
             POV_FACTS_CHAR_BUDGET,
             build_chapter_writing_brief,
         )
-        from pathlib import Path as _Path
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         # 10 chapters × 50 dense bullets = 500 facts, ~110k chars of POV-matching content
@@ -744,8 +747,9 @@ class TestPovFactsCharBudget:
         """Newest-first preservation: when trimming, keep facts from the
         highest-numbered chapters because those are the highest-risk
         continuity zone for the current chapter."""
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         book = _scaffold_long_book_with_pov(tmp_path, bullets_per_chapter=50)
@@ -781,8 +785,9 @@ class TestPovFactsCharBudget:
     def test_pov_facts_no_trim_on_short_canon_log(self, tmp_path, _patch_db):
         """Short canon log: nothing to trim — all matching facts kept,
         truncated flag is False, total_count equals kept count."""
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         # 10 chapters × 5 short bullets = 50 facts, well under 30k chars
@@ -812,8 +817,9 @@ class TestPovFactsCharBudget:
     def test_inline_canon_brief_size_under_budget_with_pov(self, tmp_path, _patch_db):
         """Issue #170: with a POV character set on a long-running DB-backed book,
         the full brief must still fit comfortably under the tool-result token limit."""
-        from tools.state.chapter_writing_brief import build_chapter_writing_brief
         from pathlib import Path as _Path
+
+        from tools.state.chapter_writing_brief import build_chapter_writing_brief
 
         plugin_root = _Path(__file__).resolve().parent.parent.parent
         book = _scaffold_long_book_with_pov(tmp_path, bullets_per_chapter=50)
@@ -847,6 +853,7 @@ class TestPovFactsCharBudget:
 # ---------------------------------------------------------------------------
 
 import pytest
+
 import tools.db.connection as _db_conn
 
 
@@ -882,6 +889,7 @@ def _insert_db_fact(
     revision_impacts: list | None = None,
 ) -> None:
     import json
+
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
     db_slug = get_db_slug_for_book(book_root)

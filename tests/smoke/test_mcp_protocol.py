@@ -15,9 +15,9 @@ from __future__ import annotations
 import json
 
 import pytest
+import server as server_mod
 from mcp.client import Client
 
-import server as server_mod
 from tests.smoke._helpers import registered_tool_names
 
 

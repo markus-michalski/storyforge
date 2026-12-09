@@ -308,7 +308,7 @@ def deduplicate_against_author(
         if cand.type == "banned_phrase":
             if vocab_lower and cand.value.lower() in vocab_lower:
                 continue
-        elif cand.target_section in {"recurring_tics", "style_principles", "donts"}:
+        elif cand.target_section in {"recurring_tics", "style_principles", "donts"}:  # noqa: SIM102  kept nested to mirror the if/elif branch structure
             if _value_already_in_discoveries(cand.value, discoveries.get(cand.target_section, [])):
                 continue
         kept.append(cand)
@@ -410,14 +410,14 @@ def harvest(
 
 
 __all__ = [
-    "Candidate",
     "CANDIDATE_TYPES",
-    "RECOMMENDATIONS",
-    "TARGET_SECTIONS",
     "DEFAULT_CHAPTER_THRESHOLD",
     "DEFAULT_SEVERITY_FLOOR",
-    "classify_rule",
+    "RECOMMENDATIONS",
+    "TARGET_SECTIONS",
+    "Candidate",
     "classify_finding",
+    "classify_rule",
     "collect_book_rule_candidates",
     "collect_manuscript_candidates",
     "deduplicate_against_author",

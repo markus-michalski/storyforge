@@ -11,8 +11,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-
-import routers._app as _app
+from routers import _app
 from routers.series import add_book_to_series
 
 

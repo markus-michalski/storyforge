@@ -13,10 +13,12 @@ Covers:
 
 from __future__ import annotations
 
-import pytest
 from pathlib import Path
 
+import pytest
+
 from tools.analysis.manuscript_checker import (
+    _CATEGORY_RANK,
     Finding,
     Occurrence,
     _extract_patterns_from_rule,
@@ -35,7 +37,6 @@ from tools.analysis.manuscript_checker import (
     _scan_sentence_repetitions,
     _scan_snapshots,
     _sort_findings,
-    _CATEGORY_RANK,
     _strip_dialogue,
     scan_repetitions,
 )
@@ -492,8 +493,8 @@ class TestScanRepetitionsIntegration:
             patch_db_dir,
             "book",
             [
-                "Limit the `specific kind of X that Y` construction — max 2-3 per "
-                "chapter, and only when the comparison does real voice/character work."
+                ("Limit the `specific kind of X that Y` construction — max 2-3 per "
+                "chapter, and only when the comparison does real voice/character work.")
             ],
         )
         result = scan_repetitions(book)

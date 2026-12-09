@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Report skill file sizes and flag entries over the bloat budget thresholds.
 
 Thresholds (from CONTRIBUTING.md § Skill-bloat budget):

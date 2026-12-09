@@ -7,11 +7,10 @@ beyond reading chapter draft files.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from tools.analysis.manuscript.vocabularies import STOP_WORDS
-
 
 _FRONTMATTER_RE = re.compile(r"^---\s*\n.*?\n---\s*\n", re.DOTALL)
 _HEADING_RE = re.compile(r"^\s*#{1,6}\s.*$", re.MULTILINE)

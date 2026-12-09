@@ -16,7 +16,6 @@ from hooks import validate_chapter as vc
 from hooks.validate_character import validate_character
 from tools import banlist_loader
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -1170,6 +1169,7 @@ class TestHookSubprocess:
             capture_output=True,
             timeout=10,
             env={**os.environ, "STORYFORGE_DB_DIR": str(db_dir)},
+            check=False,
         )
         assert result.returncode == 2, result.stderr
         assert "clocked" in result.stderr
@@ -1182,6 +1182,7 @@ class TestHookSubprocess:
             text=True,
             capture_output=True,
             timeout=10,
+            check=False,
         )
         assert result.returncode == 0
 

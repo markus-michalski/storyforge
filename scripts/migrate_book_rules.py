@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Migration script: Phase 4 — book CLAUDE.md marker sections → book_rules SQLite table.
 
 Reads existing <!-- RULES:START/END -->, <!-- CALLBACKS:START/END -->, and

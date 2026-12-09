@@ -6,7 +6,6 @@ turned into a scaffolded project.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 from datetime import date
@@ -14,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from mcp.types import ToolAnnotations
 
 from tools.shared.paths import _validate_slug, catch_slug_value_error
 from tools.state.parsers import parse_frontmatter
@@ -137,7 +137,7 @@ def list_ideas(status: str = "", genre: str = "") -> str:
             continue
         try:
             meta, _ = parse_frontmatter(md_file.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception:  # noqa: BLE001,S112  intentional best-effort catch; failure is non-fatal
             continue
         if not meta:
             continue

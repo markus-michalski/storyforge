@@ -20,7 +20,6 @@ from tools.analysis.pov_boundary_checker import (
     strip_dialog,
 )
 
-
 # ---------------------------------------------------------------------------
 # parse_character_knowledge — load knowledge block from frontmatter
 # ---------------------------------------------------------------------------

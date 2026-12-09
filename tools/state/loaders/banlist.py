@@ -37,10 +37,9 @@ def collect_banned_phrases(
     # ``manuscript_checker`` exposes the same private helpers the hook
     # uses; stay consistent with the linter's view of the rules.
     from tools.analysis.manuscript_checker import (
-        _read_book_rules,
         _extract_patterns_from_rule,
+        _read_book_rules,
     )
-    from tools.state.loaders.claudemd_sections import classify_rule as _classify_rule_text
     from tools.banlist_loader import (
         author_slug_from_book,
         book_language,
@@ -48,6 +47,7 @@ def collect_banned_phrases(
         load_author_writing_discoveries,
         load_global_ai_tells,
     )
+    from tools.state.loaders.claudemd_sections import classify_rule as _classify_rule_text
 
     seen: set[str] = set()
     out: list[dict[str, str]] = []
@@ -74,7 +74,7 @@ def collect_banned_phrases(
         from tools.banlist_loader import load_tone_banned_patterns
 
         tone_patterns, _unenforced = load_tone_banned_patterns(book_root)
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         tone_patterns = []
     for p in tone_patterns:
         key = p.label.lower()
@@ -90,7 +90,7 @@ def collect_banned_phrases(
         # uses the default home directory.
         try:
             patterns = load_author_vocab(author_slug)
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-except
             patterns = []
         for p in patterns:
             key = p.label.lower()
@@ -110,7 +110,7 @@ def collect_banned_phrases(
         # win on dedup.
         try:
             discovery_patterns = load_author_writing_discoveries(author_slug)
-        except Exception:  # pylint: disable=broad-except
+        except Exception:  # noqa: BLE001  # pylint: disable=broad-except
             discovery_patterns = []
         for p in discovery_patterns:
             key = p.label.lower()
@@ -130,7 +130,7 @@ def collect_banned_phrases(
         # book's declared language so a non-English book doesn't inherit
         # the English vocabulary into its writing brief's banned_phrases.
         global_tells = load_global_ai_tells(plugin_root, book_language(book_root))
-    except Exception:  # pylint: disable=broad-except
+    except Exception:  # noqa: BLE001  # pylint: disable=broad-except
         global_tells = []
     for p in global_tells:
         key = p.label.lower()

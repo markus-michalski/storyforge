@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Pre/PostToolUse hook: keep the chapter-draft baseline in step with Claude's writes.
 
 Epic #663 / Issue #671. ``snapshot_draft.py pre`` keeps the draft as it is right
@@ -33,7 +32,7 @@ def main() -> int:
                 draft_snapshots.record_pre_write(payload)
             else:
                 draft_snapshots.record_tool_write(payload)
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  intentional best-effort catch; failure is non-fatal
         pass
     return 0
 

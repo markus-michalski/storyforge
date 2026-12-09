@@ -13,8 +13,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.authors import get_author
 
 

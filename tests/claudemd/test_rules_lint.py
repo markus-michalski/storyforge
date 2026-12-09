@@ -198,8 +198,8 @@ class TestLintBookRules:
         _seed_rules(
             book_config,
             [
-                "**Body-part anti-patterns** — Avoid these constructions: "
-                '*"hand on chest"*, *"breath caught"*, *"chest tight"*'
+                ("**Body-part anti-patterns** — Avoid these constructions: "
+                '*"hand on chest"*, *"breath caught"*, *"chest tight"*')
             ],
         )
         result = lint_book_rules(book_config, "my-book")

@@ -36,9 +36,10 @@ Public API: :func:`scan_repetitions` (the orchestrator) and
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from tools.analysis.manuscript.body_tells import _MIN_OCCURRENCES as _BODY_TELLS_MIN_OCCURRENCES
 from tools.analysis.manuscript.body_tells import _canonical_body_part, _scan_body_state_tells
@@ -357,11 +358,6 @@ def _finding_to_dict(f: Finding) -> dict[str, Any]:
 
 
 __all__ = [
-    # Public API
-    "Finding",
-    "Occurrence",
-    "render_report",
-    "scan_repetitions",
     # Constants surfaced for backward compat with the legacy module.
     "BLOCKING_VERBS",
     "BODY_PARTS",
@@ -370,12 +366,14 @@ __all__ = [
     "SENSORY_TOKENS",
     "STOP_WORDS",
     "STRUCTURAL_HINTS",
+    "_CATEGORY_RANK",
+    # Public API
+    "Finding",
+    "Occurrence",
     # Private helpers re-exported for the legacy shim.
     "_classify",
     "_extract_patterns_from_author_dont",
     "_extract_patterns_from_rule",
-    "_scan_global_ai_tells",
-    "_scan_global_shape_bans",
     "_load_action_verbs",
     "_load_cliche_banlist",
     "_looks_structural",
@@ -396,10 +394,11 @@ __all__ = [
     "_scan_author_vocab",
     "_scan_body_state_tells",
     "_scan_book_rules",
-    "_scan_writing_discoveries",
     "_scan_callbacks",
     "_scan_cliches",
     "_scan_filter_words",
+    "_scan_global_ai_tells",
+    "_scan_global_shape_bans",
     "_scan_plot_holes",
     "_scan_question_as_statement",
     "_scan_real_people_consistency",
@@ -408,9 +407,11 @@ __all__ = [
     "_scan_snapshots",
     "_scan_tidy_lesson_endings",
     "_scan_timeline_ambiguity",
+    "_scan_writing_discoveries",
     "_sort_findings",
-    "_CATEGORY_RANK",
     "_strip_dialogue",
     "_strip_markdown",
     "_tokenise",
+    "render_report",
+    "scan_repetitions",
 ]

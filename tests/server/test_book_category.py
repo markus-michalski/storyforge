@@ -16,7 +16,6 @@ import pytest
 
 from tools.state.parsers import parse_book_readme
 
-
 # ---------------------------------------------------------------------------
 # Parser-level tests — backwards compatibility + read-through
 # ---------------------------------------------------------------------------
@@ -104,6 +103,7 @@ def mock_config(content_root: Path):
     }
 
     import routers._app as server_mod
+
     import tools.db.connection as db_conn_mod  # noqa: WPS433
     from tools.state import indexer as indexer_mod  # noqa: WPS433
 
@@ -125,7 +125,7 @@ def mock_config(content_root: Path):
 
 
 @pytest.fixture
-def server_module(mock_config):  # noqa: F811
+def server_module(mock_config):
     import server as server_mod
 
     return server_mod

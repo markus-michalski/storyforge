@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """PostToolUse hook: validate character / people files after Write / Edit / MultiEdit.
 
 Runs on writes to ``characters/*.md`` (fiction) and ``people/*.md`` (memoir).

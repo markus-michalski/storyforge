@@ -53,7 +53,7 @@ def parse_vocabulary_banned_words(text: str) -> list[str]:
             continue
 
         # Skip sub-headers, table rows, and blank lines
-        if stripped.startswith("#") or stripped.startswith("|") or not stripped:
+        if stripped.startswith(("#", "|")) or not stripped:
             continue
 
         if stripped.startswith("- "):

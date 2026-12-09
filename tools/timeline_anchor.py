@@ -391,14 +391,13 @@ def get_story_anchor(book_root: Path, current_chapter_slug: str) -> StoryAnchor:
 
     # Pick whichever anchor we can use as the "now" for the mapping.
     base_anchor = current
-    if base_anchor is None or base_anchor.start is None:
-        # Fall back to the previous chapter's end as the current "now".
-        if previous is not None and previous.end is not None:
-            base_anchor = ChapterAnchor(
-                chapter_slug=current_chapter_slug,
-                start=previous.end,
-                end=None,
-            )
+    # Fall back to the previous chapter's end as the current "now".
+    if (base_anchor is None or base_anchor.start is None) and (previous is not None and previous.end is not None):
+        base_anchor = ChapterAnchor(
+            chapter_slug=current_chapter_slug,
+            start=previous.end,
+            end=None,
+        )
 
     mapping: dict[str, str] = {}
     if base_anchor is not None:

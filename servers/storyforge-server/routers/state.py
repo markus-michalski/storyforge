@@ -5,11 +5,12 @@ knowledge bundles) since it's a thin filesystem-state helper.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import re
 from pathlib import Path
+
+from mcp.types import ToolAnnotations
 
 from tools.db.connection import open_session_db
 from tools.db.sessions import get_session_from_db, update_session_in_db

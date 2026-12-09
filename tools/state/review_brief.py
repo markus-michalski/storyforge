@@ -17,24 +17,26 @@ from pathlib import Path
 from typing import Any
 
 from tools.analysis.timeline_validator import parse_plot_timeline
+from tools.banlist_loader import parse_tone_banned_bullets, tone_bullet_is_enforceable
 from tools.db.brief_helpers import (
     load_callbacks_for_brief,
     load_canon_facts_for_brief,
     load_changed_facts_for_brief,
     load_rules_for_brief,
 )
-from tools.banlist_loader import parse_tone_banned_bullets, tone_bullet_is_enforceable
 from tools.db.connection import get_book_num
 from tools.shared.paths import _validate_slug, resolve_people_dir
-from tools.state.brief_common import Recorder as _Recorder, cap_canon_facts as _cap_canon_facts
+from tools.state.brief_common import Recorder as _Recorder
+from tools.state.brief_common import cap_canon_facts as _cap_canon_facts
 from tools.state.chapter_timeline_parser import parse_chapter_timeline_grid
 from tools.state.loaders.chapter_meta import load_book_category
 from tools.state.loaders.people import (
     consent_status_warnings as _consent_status_warnings,
+)
+from tools.state.loaders.people import (
     person_payload,
     scan_for_named_characters,
 )
-
 
 # ---------------------------------------------------------------------------
 # Shared markdown table helpers (also used by continuity_brief)

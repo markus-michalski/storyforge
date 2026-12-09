@@ -43,9 +43,7 @@ python-multipart==0.0.34
 PyYAML==6.0.4
 referencing==0.37.0
 rpds-py==2026.9.1
-# Held at 0.15.x deliberately — ruff >=0.16 flags 400+ new findings on existing code.
-# Investigate and fix separately, then lift this pin.
-ruff==0.15.22
+ruff==0.17.6
 sse-starlette==3.7.1
 starlette==1.10.0
 tabulate==0.10.0

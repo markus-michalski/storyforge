@@ -11,8 +11,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.gates import validate_chapter
 
 
@@ -42,16 +41,7 @@ def config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict:
     book = _build_book(content_root)
     _write_draft(
         book,
-        " ".join(
-            [
-                "The hero walked through a quiet field with no fanfare at all.",
-                "Birds fell silent above the broken road as he passed by.",
-                "Every step landed with deliberate weight on dry earth.",
-                "He thought about the choice ahead in plain words.",
-                "Morning would come no matter what he chose.",
-                "The wind shifted; rain seemed possible by afternoon.",
-            ]
-        ),
+        "The hero walked through a quiet field with no fanfare at all. Birds fell silent above the broken road as he passed by. Every step landed with deliberate weight on dry earth. He thought about the choice ahead in plain words. Morning would come no matter what he chose. The wind shifted; rain seemed possible by afternoon.",
     )
     cfg = {"paths": {"content_root": str(content_root)}}
     monkeypatch.setattr(_app, "load_config", lambda: cfg)

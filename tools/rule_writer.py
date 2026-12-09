@@ -25,7 +25,6 @@ from typing import Any
 
 from tools.claudemd.manager import append_rule as _claudemd_append_rule
 
-
 # ---------------------------------------------------------------------------
 # Public types
 # ---------------------------------------------------------------------------
@@ -313,7 +312,8 @@ def _remove_from_scope(
                 return
             # Phase 4: rules are in the book_rules DB, not in CLAUDE.md markers.
             from tools.claudemd.manager import _open_book_db
-            from tools.db.book_rules import delete_rule, list_rules as _db_list_rules
+            from tools.db.book_rules import delete_rule
+            from tools.db.book_rules import list_rules as _db_list_rules
 
             conn, book_num = _open_book_db(config, book_slug)
             try:
@@ -343,5 +343,5 @@ def _remove_from_scope(
         lines = content.splitlines(keepends=True)
         filtered = [line for line in lines if phrase_lower not in line.lower()]
         path.write_text("".join(filtered), encoding="utf-8")
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  intentional best-effort catch; failure is non-fatal
         pass

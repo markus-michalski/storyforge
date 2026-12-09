@@ -16,7 +16,6 @@ from tools.author.pdf_extractor import (
     get_text_stats,
 )
 
-
 # ---------------------------------------------------------------------------
 # get_supported_formats
 # ---------------------------------------------------------------------------
@@ -150,9 +149,8 @@ class TestExtractFromPdf:
         f = tmp_path / "book.pdf"
         f.write_bytes(b"%PDF-1.5\nfake")
 
-        with patch.dict("sys.modules", {"fitz": None}):
-            with pytest.raises((ImportError, TypeError)):
-                extract_text_from_file(f)
+        with patch.dict("sys.modules", {"fitz": None}), pytest.raises((ImportError, TypeError)):
+            extract_text_from_file(f)
 
 
 # ---------------------------------------------------------------------------
@@ -214,9 +212,8 @@ class TestExtractFromDocx:
         f = tmp_path / "book.docx"
         f.write_bytes(b"PK fake")
 
-        with patch.dict("sys.modules", {"docx": None}):
-            with pytest.raises((ImportError, TypeError)):
-                extract_text_from_file(f)
+        with patch.dict("sys.modules", {"docx": None}), pytest.raises((ImportError, TypeError)):
+            extract_text_from_file(f)
 
 
 # ---------------------------------------------------------------------------

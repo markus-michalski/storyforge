@@ -16,7 +16,6 @@ from unittest.mock import patch
 import pytest
 import yaml
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -40,6 +39,7 @@ def mock_config(content_root: Path):
     }
 
     import routers._app as server_mod
+
     from tools.state import indexer as indexer_mod
 
     fake_state_path = content_root / "_cache" / "state.json"
@@ -56,7 +56,7 @@ def mock_config(content_root: Path):
 
 
 @pytest.fixture
-def server_module(mock_config):  # noqa: F811
+def server_module(mock_config):
     import server as server_mod
 
     return server_mod

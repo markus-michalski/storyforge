@@ -113,7 +113,7 @@ def anti_ai_file(tmp_path: Path) -> Path:
 
 class TestWriteBookRule:
     def test_writes_phrase_to_claudemd(self, book_config):
-        written, msg = write_book_rule(
+        written, _msg = write_book_rule(
             phrase="pulsed with energy",
             reason="overused metaphor",
             config=book_config,
@@ -127,12 +127,12 @@ class TestWriteBookRule:
         assert "report-issue based on Ch 22 review" in content
 
     def test_idempotent_on_second_write(self, book_config):
-        kwargs = dict(
-            phrase="pulsed with energy",
-            reason="overused metaphor",
-            config=book_config,
-            book_slug="my-book",
-        )
+        kwargs = {
+            "phrase": "pulsed with energy",
+            "reason": "overused metaphor",
+            "config": book_config,
+            "book_slug": "my-book",
+        }
         write_book_rule(**kwargs)
         written, _ = write_book_rule(**kwargs)
         assert written is False
@@ -150,7 +150,7 @@ class TestWriteBookRule:
 
 class TestWriteAuthorRule:
     def test_writes_phrase_to_absolutely_forbidden(self, author_vocab):
-        written, msg = write_author_rule(
+        written, _msg = write_author_rule(
             phrase="pulsed with energy",
             reason="overused metaphor",
             author_slug="test-author",
@@ -172,7 +172,7 @@ class TestWriteAuthorRule:
         assert phrase_idx > forbidden_idx
 
     def test_idempotent_on_duplicate(self, author_vocab):
-        kwargs = dict(phrase="bad phrase", reason="test", author_slug="test-author", storyforge_home=author_vocab)
+        kwargs = {"phrase": "bad phrase", "reason": "test", "author_slug": "test-author", "storyforge_home": author_vocab}
         write_author_rule(**kwargs)
         written, msg = write_author_rule(**kwargs)
         assert written is False
@@ -202,7 +202,7 @@ class TestWriteAuthorRule:
 
 class TestWriteGlobalRule:
     def test_writes_numbered_entry(self, anti_ai_file):
-        written, msg = write_global_rule(
+        written, _msg = write_global_rule(
             phrase="pulsed with energy",
             reason="overused metaphor",
             plugin_root=anti_ai_file,
@@ -247,7 +247,7 @@ class TestWriteGlobalRule:
 class TestPromoteRule:
     def test_book_to_author_writes_and_removes(self, book_config, author_vocab):
         write_book_rule("old phrase", "reason", book_config, "my-book")
-        success, msg = promote_rule(
+        success, _msg = promote_rule(
             phrase="old phrase",
             reason="reason",
             from_scope=SCOPE_BOOK,
@@ -283,7 +283,7 @@ class TestPromoteRule:
 
     def test_author_to_global(self, author_vocab, anti_ai_file):
         write_author_rule("author phrase", "reason", "test-author", storyforge_home=author_vocab)
-        success, msg = promote_rule(
+        success, _msg = promote_rule(
             phrase="author phrase",
             reason="reason",
             from_scope=SCOPE_AUTHOR,
@@ -309,7 +309,7 @@ class TestPromoteRule:
         assert "higher" in msg.lower()
 
     def test_rejects_downgrade(self, anti_ai_file, author_vocab):
-        success, msg = promote_rule(
+        success, _msg = promote_rule(
             "phrase",
             "reason",
             SCOPE_GLOBAL,

@@ -19,8 +19,7 @@ import json
 from pathlib import Path
 
 import pytest
-
-import routers._app as _app
+from routers import _app
 from routers.series import read_character_for_harvest
 
 

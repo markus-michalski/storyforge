@@ -6,9 +6,10 @@ create and incrementally update individual rows.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
+
+from mcp.types import ToolAnnotations
 
 from tools.shared.paths import catch_slug_value_error, resolve_project_path
 from tools.state.parsers import parse_frontmatter

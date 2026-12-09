@@ -7,7 +7,6 @@ trackers.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
 import re
@@ -18,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from mcp.types import ToolAnnotations
 
 from tools.db.character_snapshots import get_latest_snapshot_for_book
 from tools.db.connection import get_book_num, get_canon_db_path, get_db_slug_for_book, open_canon_db
@@ -46,7 +46,6 @@ from tools.state.parsers import parse_frontmatter
 
 from . import _app
 from ._app import _cache, mcp
-
 
 # Snapshot fields read by the harvest tool — mirrors the canonical set
 # defined in routers.claudemd._SNAPSHOT_FIELDS (kept in sync manually

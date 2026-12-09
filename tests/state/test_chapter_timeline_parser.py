@@ -18,7 +18,6 @@ from tools.state.chapter_timeline_parser import (
 )
 from tools.timeline_anchor import TimePoint
 
-
 # ---------------------------------------------------------------------------
 # parse_scenes — extract scene rows from chapter README body
 # ---------------------------------------------------------------------------

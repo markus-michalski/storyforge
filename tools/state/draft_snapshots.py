@@ -468,7 +468,7 @@ def record_pre_write(payload: dict[str, Any]) -> None:
             pre.write_text(draft.read_text(encoding="utf-8"), encoding="utf-8", newline="")
         else:
             pre.unlink(missing_ok=True)
-    except Exception:
+    except Exception:  # noqa: BLE001  intentional best-effort catch; failure is non-fatal
         return
 
 
@@ -519,7 +519,7 @@ def record_tool_write(payload: dict[str, Any]) -> None:
             # failed merge must not stop the raw copy from advancing; it has its own signal.
             _maybe_record_raw_draft(book, chapter, after, tool_name=tool_name, pre_before=pre_before,
                                      original=original, had_baseline=had_baseline_history)
-    except Exception:  # a hook must never get in the way of the write
+    except Exception:  # noqa: BLE001  # a hook must never get in the way of the write
         return
 
 

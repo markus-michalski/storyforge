@@ -25,8 +25,8 @@ paragraph would false-positive on ordinary prose.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Collection
 from pathlib import Path
-from typing import Collection
 
 from tools.analysis.manuscript.metadata import _read_allowed_repetitions
 from tools.analysis.manuscript.text_utils import (
@@ -95,9 +95,11 @@ def _state_signal_indices(tokens: list[str]) -> list[int]:
     """
     indices: list[int] = []
     for i, tok in enumerate(tokens):
-        if tok in BODY_STATE_VERBS or tok in BODY_STATE_ADJECTIVES:
-            indices.append(i)
-        elif tok in BODY_STATE_COME_DOWN and i + 1 < len(tokens) and tokens[i + 1] == "down":
+        if (
+            tok in BODY_STATE_VERBS
+            or tok in BODY_STATE_ADJECTIVES
+            or (tok in BODY_STATE_COME_DOWN and i + 1 < len(tokens) and tokens[i + 1] == "down")
+        ):
             indices.append(i)
     return indices
 

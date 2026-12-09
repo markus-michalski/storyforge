@@ -352,7 +352,7 @@ def test_cap_canon_facts_current_chapter_num_none_falls_back_to_newest_first():
     facts = [_fact(i) for i in range(1, 11)]
     one_entry_size = len(json.dumps(facts[0])) + 1
 
-    kept, truncated, total = _cap_canon_facts(
+    kept, _truncated, _total = _cap_canon_facts(
         facts, current_chapter_num=None, char_budget=one_entry_size * 5,
     )
 
@@ -391,7 +391,7 @@ def test_cap_canon_facts_keeps_chapter_unattributed_facts():
     facts = unattributed + active
     one_entry_size = len(json.dumps(active[0])) + 1
 
-    kept, truncated, total = _cap_canon_facts(facts, char_budget=one_entry_size * 5)
+    kept, truncated, _total = _cap_canon_facts(facts, char_budget=one_entry_size * 5)
 
     assert unattributed[0] in kept
     assert truncated is True
@@ -619,9 +619,9 @@ def test_build_review_brief_truncates_when_over_budget(tmp_path, monkeypatch):
     must trigger truncation with the two report fields set, rather than
     silently ballooning the brief past the MCP tool output limit."""
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     monkeypatch.setattr(brief_common_module, "CANON_FACTS_CHAR_BUDGET", 200)
 
@@ -652,9 +652,9 @@ def test_build_review_brief_prioritizes_facts_at_or_before_reviewed_chapter(tmp_
     otherwise reviewing an early chapter shows facts from the end of the
     book first, which that early chapter cannot possibly contradict."""
     import tools.db.connection as _db_conn
+    import tools.state.brief_common as brief_common_module
     from tools.db.canon_facts import insert_fact
     from tools.db.connection import get_db_slug_for_book, open_canon_db
-    import tools.state.brief_common as brief_common_module
 
     monkeypatch.setattr(brief_common_module, "CANON_FACTS_CHAR_BUDGET", 500)
 

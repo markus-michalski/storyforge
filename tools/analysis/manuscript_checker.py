@@ -11,16 +11,17 @@ New code should import from ``tools.analysis.manuscript`` directly.
 
 from __future__ import annotations
 
-from tools.analysis.manuscript import (  # noqa: F401  (intentional re-exports)
+from tools.analysis.manuscript import (
+    _CATEGORY_RANK,
     BLOCKING_VERBS,
     BODY_PARTS,
     DEFAULT_MIN_OCCURRENCES,
     DEFAULT_NGRAM_SIZES,
-    Finding,
-    Occurrence,
     SENSORY_TOKENS,
     STOP_WORDS,
     STRUCTURAL_HINTS,
+    Finding,
+    Occurrence,
     _classify,
     _extract_patterns_from_author_dont,
     _extract_patterns_from_rule,
@@ -43,10 +44,10 @@ from tools.analysis.manuscript import (  # noqa: F401  (intentional re-exports)
     _scan_author_rules,
     _scan_author_vocab,
     _scan_book_rules,
-    _scan_global_shape_bans,
     _scan_callbacks,
     _scan_cliches,
     _scan_filter_words,
+    _scan_global_shape_bans,
     _scan_question_as_statement,
     _scan_real_people_consistency,
     _scan_reflective_platitudes,
@@ -56,7 +57,6 @@ from tools.analysis.manuscript import (  # noqa: F401  (intentional re-exports)
     _scan_timeline_ambiguity,
     _scan_writing_discoveries,
     _sort_findings,
-    _CATEGORY_RANK,
     _strip_dialogue,
     _strip_markdown,
     _tokenise,
@@ -65,11 +65,6 @@ from tools.analysis.manuscript import (  # noqa: F401  (intentional re-exports)
 )
 
 __all__ = [
-    # Public API
-    "Finding",
-    "Occurrence",
-    "render_report",
-    "scan_repetitions",
     # Constants
     "BLOCKING_VERBS",
     "BODY_PARTS",
@@ -78,6 +73,10 @@ __all__ = [
     "SENSORY_TOKENS",
     "STOP_WORDS",
     "STRUCTURAL_HINTS",
+    "_CATEGORY_RANK",
+    # Public API
+    "Finding",
+    "Occurrence",
     # Private helpers (re-exported for tests + skill-side imports)
     "_classify",
     "_extract_patterns_from_author_dont",
@@ -101,10 +100,10 @@ __all__ = [
     "_scan_author_rules",
     "_scan_author_vocab",
     "_scan_book_rules",
-    "_scan_global_shape_bans",
     "_scan_callbacks",
     "_scan_cliches",
     "_scan_filter_words",
+    "_scan_global_shape_bans",
     "_scan_question_as_statement",
     "_scan_real_people_consistency",
     "_scan_reflective_platitudes",
@@ -114,8 +113,9 @@ __all__ = [
     "_scan_timeline_ambiguity",
     "_scan_writing_discoveries",
     "_sort_findings",
-    "_CATEGORY_RANK",
     "_strip_dialogue",
     "_strip_markdown",
     "_tokenise",
+    "render_report",
+    "scan_repetitions",
 ]

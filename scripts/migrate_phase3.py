@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Migration script: Phase 3 — profile.md Writing Discoveries + character YAML → SQLite.
 
 Reads existing author profile.md files (Writing Discoveries section) and
@@ -38,7 +37,6 @@ from tools.db.connection import (
 )
 from tools.shared.paths import find_projects
 from tools.state.parsers import parse_frontmatter
-
 
 # ---------------------------------------------------------------------------
 # Author discoveries migration

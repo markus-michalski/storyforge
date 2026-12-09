@@ -77,14 +77,16 @@ def _classify(phrase: str, occurrences: list[Occurrence]) -> str:
     contexts = " ".join(o.snippet for o in occurrences)
 
     # Similes first — they're the most distinctive.
-    if "like" in token_set or "as" in token_set:
-        if _SIMILE_HINT_RE.search(contexts) or _AS_X_AS_RE.search(contexts) or "like" in tokens[:2]:
-            return "simile"
+    if ("like" in token_set or "as" in token_set) and (
+        _SIMILE_HINT_RE.search(contexts) or _AS_X_AS_RE.search(contexts) or "like" in tokens[:2]
+    ):
+        return "simile"
 
     # Blocking tic: physical micro-action between dialog beats.
-    if token_set & BLOCKING_VERBS:
-        if _BLOCKING_PUNCT_RE.search(contexts) or any(t in token_set for t in ("opened", "closed", "shut")):
-            return "blocking_tic"
+    if (token_set & BLOCKING_VERBS) and (
+        _BLOCKING_PUNCT_RE.search(contexts) or any(t in token_set for t in ("opened", "closed", "shut"))
+    ):
+        return "blocking_tic"
 
     # Character tell: repeated body-part description.
     if token_set & BODY_PARTS:
@@ -158,9 +160,7 @@ def _looks_structural(tokens: list[str]) -> bool:
     if tokens[0] == "for" and tokens[-1] in {"years", "year", "days", "months", "weeks"}:
         return True
     # "the X of Y" patterns
-    if len(tokens) >= 4 and tokens[0] == "the" and "of" in tokens:
-        return True
-    return False
+    return bool(len(tokens) >= 4 and tokens[0] == "the" and "of" in tokens)
 
 
 __all__ = ["Finding", "Occurrence", "_classify", "_collapse_overlapping_findings", "_looks_structural"]

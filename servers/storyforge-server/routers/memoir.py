@@ -6,9 +6,10 @@ and refuse memoir books.
 """
 
 from __future__ import annotations
-from mcp.types import ToolAnnotations
 
 import json
+
+from mcp.types import ToolAnnotations
 
 from tools.shared.paths import (
     catch_slug_value_error,

@@ -24,7 +24,7 @@ class TestReDoSProtection:
         patterns = _extract_block_patterns_from_rule(rule)
 
         assert len(patterns) == 1
-        inner, compiled = patterns[0]
+        _inner, compiled = patterns[0]
         # The pattern must be escaped — re.escape("(a+)+b") != "(a+)+b"
         assert compiled.pattern == re.escape("(a+)+b")
 

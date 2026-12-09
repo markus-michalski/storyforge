@@ -210,8 +210,10 @@ def _extract_heuristic_all(text: str) -> dict[str, Any]:
         "changed_facts": changed_facts,
         "extraction_method": "heuristic",
         "warnings": [
-            "Log has no ## Chapter NN section headers — heuristic extraction used. "
-            "chapter_num will be 0 for all imported facts."
+            (
+                "Log has no ## Chapter NN section headers — heuristic extraction used. "
+                "chapter_num will be 0 for all imported facts."
+            )
         ],
     }
 
@@ -228,13 +230,13 @@ def _subject_before(body: str, pos: int) -> str:
 
 
 __all__ = [
+    "BULLET_RE",
+    "CHANGED_RE",
+    "CHAPTER_SECTION_RE",
+    "SUBSECTION_RE",
+    "_extract_heuristic_all",
+    "_extract_structured_all",
+    "_subject_before",
     "extract_all_facts",
     "resolve_log_path",
-    "CHAPTER_SECTION_RE",
-    "CHANGED_RE",
-    "BULLET_RE",
-    "SUBSECTION_RE",
-    "_subject_before",
-    "_extract_structured_all",
-    "_extract_heuristic_all",
 ]
