@@ -15,7 +15,7 @@ description: |
   Full-manuscript revision pass, (4) User wants a craft-level health check
   before export.
   Memoir books → use `/storyforge:manuscript-checker-memoir` instead.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> [--interactive]"
 ---

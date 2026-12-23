@@ -7,7 +7,7 @@ description: |
   "/storyforge:migrate-source-genres", (2) Writing Discoveries in the DB have no
   source_genres set because they were created before Phase 5 (#283),
   (3) chapter-writer or author-check genre filter is not working as expected.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[author-slug]"
 ---

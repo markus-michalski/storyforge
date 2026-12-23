@@ -9,7 +9,7 @@ description: |
   done and the chapter is about to go to humanizer and proofreader, (3) User wants to see which
   voice patterns their corrections have accumulated so far, (4) The author says they changed the
   text themselves ("Ich habe den Text noch etwas geändert", "selbst überarbeitet").
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> [chapter-slug]"
 ---

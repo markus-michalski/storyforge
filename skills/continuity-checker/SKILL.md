@@ -5,7 +5,7 @@ description: |
   or people-log and real chronology (memoir).
   Use when: (1) User says "Continuity prüfen", "check continuity", "Zeitlinie prüfen",
   (2) After writing multiple chapters, (3) Before revision or export.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<book-slug>"
 ---

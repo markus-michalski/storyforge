@@ -13,7 +13,7 @@ description: |
   rules-audit, (5) the user just noticed a sentence or two that reads oddly while re-reading a
   chapter and wants it fixed, with no reviewer run involved. For reconstructing a whole scene
   instead of a sentence or two, use `/storyforge:chapter-scene-rewriter`.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> <chapter-slug>"
 ---

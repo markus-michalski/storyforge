@@ -6,7 +6,7 @@ description: |
   (2) author_writing_mode is "discovery" and user is about to write a chapter,
   (3) Plantser needs to plan the next 3-5 scenes before chapter-writer runs.
   Works for both fiction and memoir books.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug]"
 ---

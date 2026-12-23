@@ -8,7 +8,7 @@ description: |
   Use when: (1) User says "Cover-Typografie", "Cover typography", "Typography mockup",
   "Titel-Schriftzug", "Titel aufs Cover", (2) A final cover image has already been
   imported via import_cover_image and the author needs to add title/author text.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug>"
 ---

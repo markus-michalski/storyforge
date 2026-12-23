@@ -5,7 +5,7 @@ description: |
   Use when: (1) User says "problem:", "recurring issue:", "/storyforge:report-issue",
   (2) User notices a prose tic, banned phrase, or structural pattern that keeps slipping through,
   (3) Beta feedback surfaces a repeating problem that should become a hard rule.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug] [\"phrase or pattern description\"]"
 ---

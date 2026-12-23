@@ -6,7 +6,7 @@ description: |
   (2) User says "merke dir", "callback", "neue Regel", "ab jetzt immer",
   (3) User wants to persist a detail across sessions (e.g. "Gary soll wiederkommen").
   The entry is stored in the book_rules database and survives context compaction.
-model: claude-sonnet-4-6
+model: inherit
 user-invocable: true
 argument-hint: "<Regel|Workflow|Callback>: <text>"
 ---

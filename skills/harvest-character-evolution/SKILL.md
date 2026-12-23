@@ -10,7 +10,7 @@ description: |
   abgleichen", (2) Book is in `Export Ready` / `Published`
   status AND the book is part of a series, (3) After running
   `/storyforge:harvest-author-rules` and before starting the next book.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug]"
 ---

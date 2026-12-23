@@ -5,7 +5,7 @@ description: |
   Use when: (1) User says "Übersetzen", "Übersetzung", "translate", "translate the book",
   "ins Englische/Spanische/Deutsche übersetzen", "target language", "foreign-language edition",
   (2) Book is complete or near-complete.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> <target-language>"
 ---

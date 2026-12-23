@@ -3,7 +3,7 @@ name: start-session
 description: |
   Initialize a StoryForge session: verify setup, load context, report status.
   Use when: (1) User types /start, (2) User says "start session", "Session starten".
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 ---
 

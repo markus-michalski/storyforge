@@ -3,7 +3,7 @@ name: setup
 description: |
   First-time setup for StoryForge: create virtual environment, install dependencies, copy config template, verify Pandoc.
   Use when: (1) Plugin just installed, (2) MCP server not responding, (3) User says "setup" or "einrichten".
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 ---
 
