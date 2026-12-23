@@ -11,7 +11,7 @@ description: |
   clean fixture state between runs, (2) explicit "/storyforge:reset-testdata". Never
   triggers from ordinary conversation — this is machine-invoked test infrastructure, not
   a user-facing feature.
-model: claude-sonnet-5
+model: sonnet
 user-invocable: true
 disable-model-invocation: true
 ---

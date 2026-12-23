@@ -3,7 +3,7 @@ name: resume
 description: |
   Resume work on an existing book project. Shows detailed status and recommends next steps.
   Use when: (1) User mentions a book name, (2) User says "weiter", "resume", "fortsetzen".
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<book-slug>"
 ---

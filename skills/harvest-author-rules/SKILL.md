@@ -7,7 +7,7 @@ description: |
   "Findings ins Autorenprofil", "Buch-Erkenntnisse promoten",
   (2) Book is in `Revision` status or later — typically pre-export,
   (3) After running `manuscript-checker` and `chapter-reviewer` you want the cross-book stuff to stick.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug] [--author author-slug]"
 ---

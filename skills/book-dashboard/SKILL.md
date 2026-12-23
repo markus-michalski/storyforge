@@ -3,7 +3,7 @@ name: book-dashboard
 description: |
   Show progress overview for a book or all books.
   Use when: (1) User says "Dashboard", "Status", "Fortschritt", "Übersicht".
-model: claude-sonnet-4-6
+model: inherit
 user-invocable: true
 argument-hint: "[book-slug]"
 ---

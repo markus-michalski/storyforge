@@ -11,7 +11,7 @@ description: |
   recommends a whole-scene reconstruction, (4) the user wants a scene reworked for a reason
   no checker flagged (pacing, emotional register, a scene that isn't landing) — no prior
   review required. Fiction books only for now; memoir books get redirected, see Step 0.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> <chapter-slug> [scene-number]"
 ---

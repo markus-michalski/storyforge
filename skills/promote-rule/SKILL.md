@@ -5,7 +5,7 @@ description: |
   Use when: (1) User says "promote rule", "make this rule global", "promote to author",
   (2) A book-scoped rule proved useful and should apply to all books by this author or globally,
   (3) User runs /storyforge:report-issue and requests escalation of an existing rule.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug] [\"phrase\"] [--to author|global]"
 ---

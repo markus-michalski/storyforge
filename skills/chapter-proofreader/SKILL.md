@@ -6,7 +6,7 @@ description: |
   Use when: (1) User says "Kapitel proofreaden", "proofread chapter", "Korrekturlesen",
   (2) After chapter-humanizer AI-tell pass, before manuscript-checker.
   Works for both fiction and memoir books.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<book-slug> <chapter-slug>"
 ---

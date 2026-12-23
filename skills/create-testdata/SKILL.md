@@ -9,7 +9,7 @@ description: |
   Use when: (1) skill-rollout's onboarding or rollout pipeline needs sandbox fixtures for
   this plugin, (2) explicit "/storyforge:create-testdata". Never triggers from ordinary
   conversation — this is machine-invoked test infrastructure, not a user-facing feature.
-model: claude-sonnet-5
+model: sonnet
 user-invocable: true
 disable-model-invocation: true
 ---

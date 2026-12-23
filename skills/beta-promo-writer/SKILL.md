@@ -10,7 +10,7 @@ description: |
   is Revision or later and the author wants to recruit readers BEFORE
   distributing an ARC/beta copy, (3) NOT for processing feedback that
   already came back — that's `/storyforge:beta-feedback`.
-model: claude-opus-5
+model: opus
 user-invocable: true
 argument-hint: "<book-slug> [platform]"
 ---

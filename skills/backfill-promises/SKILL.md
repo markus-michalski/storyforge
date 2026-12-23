@@ -7,7 +7,7 @@ description: |
   "/storyforge:backfill-promises", (2) Book was drafted before #150
   shipped and has no Promises sections yet, (3) Author imported a
   finished book and wants chekhov_gun detection to work.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug] [--force]"
 ---

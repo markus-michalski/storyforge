@@ -10,7 +10,7 @@ description: |
   (2) Book is in "Export Ready" status or user wants a draft export,
   (3) User wants a beta-reader/reviewer copy before the book is finished (e.g. for
   StoryOrigin, NetGalley, BookFunnel ARC teams).
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<book-slug> [format] [--arc]"
 ---

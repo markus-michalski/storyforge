@@ -4,7 +4,7 @@ description: |
   Create a new book project with full directory scaffold.
   Use when: (1) User says "neues Buch", "new book", "Projekt anlegen",
   (2) User wants to start writing something new.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[title]"
 ---

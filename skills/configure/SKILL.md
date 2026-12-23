@@ -3,7 +3,7 @@ name: configure
 description: |
   Interactive configuration editor for ~/.storyforge/config.yaml.
   Use when: (1) User says "configure", "konfigurieren", "Einstellungen".
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 ---
 

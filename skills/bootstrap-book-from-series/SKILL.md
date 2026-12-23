@@ -10,7 +10,7 @@ description: |
   "bootstrap book", "Charaktere aus Serie initialisieren",
   (2) User starts a B2/B3 of a multi-book series and wants smart state
   migration (vs. the dumb #196 auto-copy that runs at new-book time).
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<prev-book-slug> <new-book-slug>"
 ---

@@ -7,7 +7,7 @@ description: |
   entfernen", "Autor entfernen", (2) A throwaway/test author or a
   mistakenly-created duplicate needs removing, (3) User wants to abandon an
   author profile.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "<author-slug>"
 ---

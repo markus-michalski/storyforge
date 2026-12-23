@@ -8,7 +8,7 @@ description: |
   (3) After importing or migrating rules and you want to verify they
   enforce as intended, (4) When the manuscript-checker repeatedly misses
   things you thought were banned.
-model: claude-sonnet-4-6
+model: sonnet
 user-invocable: true
 argument-hint: "[book-slug]"
 ---

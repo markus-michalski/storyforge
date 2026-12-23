@@ -61,7 +61,7 @@ class TestFrontmatter:
         assert frontmatter["name"] == "chapter-voice-harvest"
 
     def test_required_fields(self, frontmatter):
-        assert frontmatter["model"] == "claude-opus-5"
+        assert frontmatter["model"] == "opus"
         assert frontmatter["user-invocable"] is True
         assert frontmatter["argument-hint"]
 
